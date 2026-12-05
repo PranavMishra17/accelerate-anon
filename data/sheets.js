@@ -3742,3 +3742,2350 @@ S["w5f:0"] = {
       { rule: "Tasks go on a queue, facts go on a log, and the table stays the truth unless the history is." }]
   };
 })();
+/*M2:BEGIN*/
+(function () { var o = {
+ "wc40:0": {
+  "terms": [
+   {
+    "t": "Write once, run anywhere",
+    "mem": "compile once, any JVM",
+    "d": "javac targets a virtual machine, so one .class file runs on any OS with a JVM."
+   },
+   {
+    "t": "Static typing",
+    "mem": "the build is the first test",
+    "d": "Types are declared and checked at compile time, not when the line runs."
+   }
+  ]
+ },
+ "wc40:1": {
+  "terms": [
+   {
+    "t": "javac",
+    "mem": "source to class",
+    "d": "Compiles Foo.java into Foo.class bytecode; type and symbol errors stop the build."
+   },
+   {
+    "t": "Classpath",
+    "mem": "Java's sys.path",
+    "d": "Directories and JARs the class loader searches by class name."
+   },
+   {
+    "t": "Verifier",
+    "mem": "bytecode bouncer",
+    "d": "Checks type safety and stack discipline at load time."
+   }
+  ]
+ },
+ "wc40:2": {
+  "terms": [
+   {
+    "t": "JIT",
+    "mem": "hot code gets compiled",
+    "d": "Compiles frequently run bytecode to machine code while the program runs."
+   },
+   {
+    "t": "Warm-up",
+    "mem": "slow first minutes",
+    "d": "Early requests run interpreted or lightly compiled code, so latency settles later."
+   },
+   {
+    "t": "Deoptimisation",
+    "mem": "undo a wrong bet",
+    "d": "Falling back to the interpreter when a speculation fails."
+   }
+  ]
+ },
+ "wc40:3": {
+  "terms": [
+   {
+    "t": "Reachability",
+    "mem": "from the roots",
+    "d": "Live means reachable from thread stacks or statics; the rest is garbage."
+   },
+   {
+    "t": "Generational heap",
+    "mem": "most die young",
+    "d": "New objects live in a young generation collected often; survivors are promoted."
+   },
+   {
+    "t": "Stop-the-world pause",
+    "mem": "threads freeze",
+    "d": "Application threads halt while the collector works; callers see latency."
+   },
+   {
+    "t": "G1",
+    "mem": "the default",
+    "d": "Default collector on server-class machines; ZGC and Shenandoah cut pauses further."
+   }
+  ]
+ },
+ "wc40:4": {
+  "terms": [
+   {
+    "t": "JVM languages",
+    "mem": "one bytecode, many fronts",
+    "d": "Kotlin, Scala, Groovy and Clojure compile to the same bytecode as Java."
+   },
+   {
+    "t": "Corretto",
+    "mem": "Amazon's OpenJDK",
+    "d": "No-cost OpenJDK build Amazon runs on thousands of production services."
+   },
+   {
+    "t": "Backward compatibility",
+    "mem": "old code keeps running",
+    "d": "A main reason Java stays the default at scale."
+   }
+  ]
+ },
+ "wc40:5": {
+  "terms": [
+   {
+    "t": "Package",
+    "mem": "folders mirror names",
+    "d": "package com.example.billing; sits at com/example/billing/ by convention."
+   },
+   {
+    "t": "JAR",
+    "mem": "zip of classes",
+    "d": "Class files plus a manifest, placed on the classpath."
+   },
+   {
+    "t": "Maven lifecycle",
+    "mem": "phases in order",
+    "d": "mvn package runs validate, compile, test, then package."
+   },
+   {
+    "t": "main method",
+    "mem": "the entry point",
+    "d": "public static void main(String[] args) in the class you name."
+   }
+  ]
+ },
+ "wc41:0": {
+  "terms": [
+   {
+    "t": "Autoboxing",
+    "mem": "Compiler wraps for you",
+    "d": "Automatic conversion between int and Integer; unboxing null throws NullPointerException."
+   },
+   {
+    "t": "== vs equals",
+    "mem": "Java == is Python is",
+    "d": "== compares references on objects; equals() compares values."
+   },
+   {
+    "t": "Integer cache",
+    "mem": "127 same, 128 not",
+    "d": "valueOf reuses boxes from -128 to 127 by default."
+   },
+   {
+    "t": "Primitive",
+    "mem": "Raw value, never null",
+    "d": "byte, short, int, long, float, double, char, boolean; fixed width, wraps on overflow."
+   }
+  ]
+ },
+ "wc41:1": {
+  "terms": [
+   {
+    "t": "Constructor",
+    "mem": "Class name, no return",
+    "d": "Initialises an instance; the default no-arg one vanishes once you write any."
+   },
+   {
+    "t": "Package-private",
+    "mem": "No keyword, same package",
+    "d": "The default access level."
+   },
+   {
+    "t": "static",
+    "mem": "One per class",
+    "d": "Belongs to the class and is shared by all instances."
+   },
+   {
+    "t": "final",
+    "mem": "Assign once",
+    "d": "A final variable cannot be reassigned; a final object can still change."
+   }
+  ]
+ },
+ "wc41:2": {
+  "terms": [
+   {
+    "t": "Nominal typing",
+    "mem": "Declare it or no deal",
+    "d": "A type counts only if it says implements or extends."
+   },
+   {
+    "t": "Interface",
+    "mem": "Contract, no state",
+    "d": "Method signatures a class promises; many allowed."
+   },
+   {
+    "t": "Default method",
+    "mem": "Body in the contract",
+    "d": "Interface method with an implementation, so adding it breaks no implementer."
+   },
+   {
+    "t": "Composition",
+    "mem": "Has-a not is-a",
+    "d": "Hold another object and delegate instead of inheriting."
+   }
+  ]
+ },
+ "wc41:3": {
+  "terms": [
+   {
+    "t": "Override",
+    "mem": "Same signature, runtime pick",
+    "d": "Subclass method with the same signature; dispatched by the actual object."
+   },
+   {
+    "t": "Overload",
+    "mem": "Same name, compile-time pick",
+    "d": "Different parameter types; chosen from declared types."
+   },
+   {
+    "t": "@Override",
+    "mem": "Compiler checks me",
+    "d": "Annotation that errors if nothing is overridden."
+   },
+   {
+    "t": "Downcast",
+    "mem": "Checked, can throw",
+    "d": "(Dog) a throws ClassCastException if wrong; guard with instanceof."
+   }
+  ]
+ },
+ "wc41:4": {
+  "terms": [
+   {
+    "t": "Type erasure",
+    "mem": "Gone after compile",
+    "d": "Type arguments are removed from bytecode, so List<String> is List at runtime."
+   },
+   {
+    "t": "Invariance",
+    "mem": "Dog list is not Animal list",
+    "d": "List<Dog> is not a List<Animal>; wildcards express read or write intent."
+   },
+   {
+    "t": "Record",
+    "mem": "Frozen dataclass",
+    "d": "One-line immutable class with generated constructor, accessors, equals, hashCode and toString."
+   },
+   {
+    "t": "Enum",
+    "mem": "Closed set of singletons",
+    "d": "Fixed named constants that can carry fields and methods; compare with ==."
+   }
+  ]
+ },
+ "wc42:0": {
+  "terms": [
+   {
+    "t": "Interface type",
+    "mem": "Contract left, class right",
+    "d": "The declared type (List) names what you can do. The class after new (ArrayList) decides the cost."
+   },
+   {
+    "t": "Fail-fast iterator",
+    "mem": "Edit while looping and it throws",
+    "d": "Changing a list during for-each makes the next call to next() throw ConcurrentModificationException."
+   },
+   {
+    "t": "Immutable factory",
+    "mem": "Of means cannot change",
+    "d": "List.of, Set.of and Map.of return collections that throw on add and reject null."
+   }
+  ]
+ },
+ "wc42:1": {
+  "terms": [
+   {
+    "t": "hashCode contract",
+    "mem": "Equal means same hash",
+    "d": "If a.equals(b) then a.hashCode() == b.hashCode(). The reverse is not required."
+   },
+   {
+    "t": "Bucket",
+    "mem": "Hash picks, equals confirms",
+    "d": "HashMap uses hashCode to pick a bucket, then equals to find the key inside it."
+   },
+   {
+    "t": "record",
+    "mem": "Frozen dataclass",
+    "d": "A record generates equals, hashCode and toString from its components."
+   }
+  ]
+ },
+ "wc42:2": {
+  "terms": [
+   {
+    "t": "Intermediate operation",
+    "mem": "Describes, does not run",
+    "d": "filter and map only build the pipeline."
+   },
+   {
+    "t": "Terminal operation",
+    "mem": "The trigger",
+    "d": "collect, forEach and count run the whole pipeline once."
+   },
+   {
+    "t": "flatMap",
+    "mem": "Flatten the nested loop",
+    "d": "Turns a stream of streams into one stream, like a nested comprehension."
+   }
+  ]
+ },
+ "wc42:3": {
+  "terms": [
+   {
+    "t": "orElseGet",
+    "mem": "Lazy default",
+    "d": "Runs the supplier only when the Optional is empty. orElse evaluates its argument every time."
+   },
+   {
+    "t": "orElseThrow",
+    "mem": "Not found, named",
+    "d": "The idiomatic way to turn empty into a specific unchecked exception."
+   },
+   {
+    "t": "Unboxing NPE",
+    "mem": "Null into int blows up",
+    "d": "Assigning a null Integer to an int throws NullPointerException."
+   }
+  ]
+ },
+ "wc42:4": {
+  "terms": [
+   {
+    "t": "Checked exception",
+    "mem": "Compiler makes you handle",
+    "d": "Exception subclasses outside RuntimeException must be caught or declared with throws."
+   },
+   {
+    "t": "try-with-resources",
+    "mem": "Python with",
+    "d": "Closes AutoCloseable resources in reverse order and keeps suppressed failures."
+   },
+   {
+    "t": "Suppressed exception",
+    "mem": "Second failure, attached",
+    "d": "A close() failure attached to the body's exception through getSuppressed()."
+   }
+  ]
+ },
+ "wc42:5": {
+  "terms": [
+   {
+    "t": "@Test",
+    "mem": "Annotation, not a name",
+    "d": "Marks a void method as a test. The runner finds tests by annotation."
+   },
+   {
+    "t": "@BeforeEach",
+    "mem": "Function fixture",
+    "d": "Runs before every test, on a fresh instance of the class."
+   },
+   {
+    "t": "assertThrows",
+    "mem": "pytest.raises",
+    "d": "Runs a lambda, checks the exception type and returns it."
+   }
+  ]
+ },
+ "wc43:0": {
+  "terms": [
+   {
+    "t": "Partition key",
+    "mem": "hash picks the machine",
+    "d": "Hashed to choose the storage partition, so it must spread load; one hot key is throttled however much capacity the table has."
+   },
+   {
+    "t": "Sort key",
+    "mem": "order inside a key",
+    "d": "Orders items under one partition key; begins_with and range reads let one Query fetch a case with its events."
+   },
+   {
+    "t": "GSI",
+    "mem": "re-keyed copy",
+    "d": "A projected copy of the table under different keys, eventually consistent, with its own throughput."
+   },
+   {
+    "t": "Conditional write",
+    "mem": "write once, fail twice",
+    "d": "attribute_not_exists in a ConditionExpression makes the second put fail with ConditionalCheckFailedException: the idempotency primitive."
+   }
+  ]
+ },
+ "wc43:1": {
+  "terms": [
+   {
+    "t": "Visibility timeout",
+    "mem": "a lease, not a pop",
+    "d": "How long a received message stays hidden; if the handler has not deleted it by then, it reappears."
+   },
+   {
+    "t": "At-least-once",
+    "mem": "duplicates are normal",
+    "d": "A standard queue can deliver the same message twice, so the handler must be idempotent."
+   },
+   {
+    "t": "Dead-letter queue",
+    "mem": "poison parking lot",
+    "d": "Where a message goes after maxReceiveCount failed receives; needs an alarm on its depth and a redrive path."
+   },
+   {
+    "t": "MessageGroupId",
+    "mem": "order per entity",
+    "d": "In a FIFO queue, ordering holds inside a group, and a slow message blocks later ones in the same group."
+   }
+  ]
+ },
+ "wc43:2": {
+  "terms": [
+   {
+    "t": "Cold start",
+    "mem": "new sandbox, init cost",
+    "d": "The init phase on a new execution environment; in Java, class loading makes it long."
+   },
+   {
+    "t": "SnapStart",
+    "mem": "restore, not boot",
+    "d": "Lambda snapshots after init and restores it for new sandboxes; code must tolerate resume."
+   },
+   {
+    "t": "Concurrency",
+    "mem": "one request, one sandbox",
+    "d": "A sandbox serves one in-flight request, so 200 simultaneous requests need 200 sandboxes."
+   },
+   {
+    "t": "ReportBatchItemFailures",
+    "mem": "retry only the failed",
+    "d": "Lets an SQS-triggered function return the ids that failed so the rest of the batch is not retried."
+   }
+  ]
+ },
+ "wc43:3": {
+  "terms": [
+   {
+    "t": "State machine",
+    "mem": "graph as data",
+    "d": "An Amazon States Language definition of states and transitions; AWS persists execution state between them."
+   },
+   {
+    "t": "Standard vs Express",
+    "mem": "audit vs rate",
+    "d": "Standard: up to a year, exactly-once workflow, full history. Express: up to 5 minutes, at-least-once, high rate."
+   },
+   {
+    "t": "waitForTaskToken",
+    "mem": "pause for a callback",
+    "d": "The execution waits until something calls SendTaskSuccess or SendTaskFailure with the token."
+   },
+   {
+    "t": "Orchestration",
+    "mem": "one conductor",
+    "d": "A central coordinator knows the whole flow; choreography has each service react to events."
+   }
+  ]
+ },
+ "wc43:4": {
+  "terms": [
+   {
+    "t": "Full jitter",
+    "mem": "random under the cap",
+    "d": "Wait a random time between zero and the backoff cap so retries spread out instead of arriving in waves."
+   },
+   {
+    "t": "Retry amplification",
+    "mem": "attempts multiply",
+    "d": "Layers that each retry multiply load: 3 layers of 3 attempts give up to 27 calls at the bottom."
+   },
+   {
+    "t": "Retry budget",
+    "mem": "cap the retries",
+    "d": "Allow retries only up to a fraction of traffic so retries cannot sustain an outage."
+   },
+   {
+    "t": "Insurmountable backlog",
+    "mem": "old work blocks new",
+    "d": "A queue that fell behind stays slow after the fault is fixed; use backpressure, prioritisation and constant work."
+   }
+  ]
+ },
+ "wc44:0": {
+  "terms": [
+   {
+    "t": "Working backwards",
+    "mem": "Release before code",
+    "d": "Write the customer-facing press release first and judge the idea by whether it reads well."
+   },
+   {
+    "t": "PR/FAQ",
+    "mem": "One page plus questions",
+    "d": "A press release with external (customer) and internal (leadership) FAQs."
+   },
+   {
+    "t": "Narrative",
+    "mem": "Prose, read in silence",
+    "d": "A written document read at the start of a meeting; sentences expose gaps in reasoning."
+   }
+  ]
+ },
+ "wc44:1": {
+  "terms": [
+   {
+    "t": "Two-pizza team",
+    "mem": "Small, owns it all",
+    "d": "A team small enough to own a service end to end."
+   },
+   {
+    "t": "COE",
+    "mem": "Why, not who",
+    "d": "Correction of Error: a blameless written analysis with timeline, five whys and owned action items."
+   },
+   {
+    "t": "ORR",
+    "mem": "Lessons as checklist",
+    "d": "Operational Readiness Review: COE lessons turned into questions every team answers."
+   },
+   {
+    "t": "Five whys",
+    "mem": "Ask past the human",
+    "d": "Keep asking why until the missing mechanism appears; ask why the human error was possible."
+   }
+  ]
+ },
+ "wc44:2": {
+  "terms": [
+   {
+    "t": "One-box",
+    "mem": "One host takes it first",
+    "d": "The new code runs on the smallest unit of deployment while the rest runs the old code."
+   },
+   {
+    "t": "Bake time",
+    "mem": "Wait and watch",
+    "d": "A pause after a stage while alarms and canaries watch the change."
+   },
+   {
+    "t": "Wave",
+    "mem": "Grow the blast radius slowly",
+    "d": "A production step covering more cells or Regions than the one before."
+   },
+   {
+    "t": "Immutable package",
+    "mem": "Same bits everywhere",
+    "d": "One built artifact promoted through every stage, so rollback is exactly the old version."
+   }
+  ]
+ },
+ "wc44:3": {
+  "terms": [
+   {
+    "t": "Runtime",
+    "mem": "Hosts and isolates",
+    "d": "Serverless hosting of the agent with session isolation."
+   },
+   {
+    "t": "Memory",
+    "mem": "Short and long",
+    "d": "Per-session and cross-session memory for agents."
+   },
+   {
+    "t": "Gateway",
+    "mem": "Tools behind one door",
+    "d": "Exposes APIs, Lambda and services as MCP-compatible tools."
+   },
+   {
+    "t": "Identity",
+    "mem": "Who is this for",
+    "d": "Agent and user identity with scoped credentials per tool."
+   }
+  ]
+ },
+ "wc44:4": {
+  "terms": [
+   {
+    "t": "Guardrails",
+    "mem": "Soft filter, can miss",
+    "d": "Classifier-based safeguards on model input and output; probabilistic."
+   },
+   {
+    "t": "Cedar",
+    "mem": "Permit, forbid, default deny",
+    "d": "An open-source policy language over principal, action and resource."
+   },
+   {
+    "t": "Forbid wins",
+    "mem": "One no beats all yes",
+    "d": "Any matching forbid overrides every permit."
+   },
+   {
+    "t": "Policy engine",
+    "mem": "Outside the agent",
+    "d": "Attached to a Gateway, it evaluates every tool call before the tool runs."
+   }
+  ]
+ },
+ "w6a:0": {
+  "terms": [
+   {
+    "t": "Tests-first",
+    "mem": "Red, then one green",
+    "d": "Read the test classes as the spec, run them failing, and make a single named test pass at a time."
+   },
+   {
+    "t": "Export step",
+    "mem": "Import lives after export",
+    "d": "tren module complete builds trentorch.core.tensor from your file; an ImportError means this step has not run, not that your logic is wrong."
+   },
+   {
+    "t": "Node-id run",
+    "mem": "path::Class::test",
+    "d": "pytest file::Class::test_name runs one test so the loop stays under a second."
+   }
+  ]
+ },
+ "w6a:1": {
+  "terms": [
+   {
+    "t": "numel",
+    "mem": "Product of the shape",
+    "d": "The count of elements: (32, 128, 768) has 3,145,728."
+   },
+   {
+    "t": "nbytes",
+    "mem": "numel times itemsize",
+    "d": "Bytes held by the buffer; float32 uses 4 per element, float64 uses 8."
+   },
+   {
+    "t": "np.array vs np.asarray",
+    "mem": "array copies, asarray borrows",
+    "d": "np.array copies by default; np.asarray returns the same buffer when the dtype already matches."
+   },
+   {
+    "t": "float32",
+    "mem": "Half of float64",
+    "d": "Half the bytes and bandwidth of float64, with enough precision for training."
+   }
+  ]
+ },
+ "w6a:2": {
+  "terms": [
+   {
+    "t": "Reflected operator",
+    "mem": "Scalar on the left",
+    "d": "__radd__, __rsub__, __rtruediv__ run for 3 - t; order matters for subtraction and division."
+   },
+   {
+    "t": "masked_fill",
+    "mem": "Copy, fill, return new",
+    "d": "Returns a new Tensor with value written where the mask is True; the source is never changed."
+   },
+   {
+    "t": "broadcast_to",
+    "mem": "Stretch the mask first",
+    "d": "np.broadcast_to(mask, shape) gives a mask of the exact data shape so boolean indexing works."
+   }
+  ]
+ },
+ "w6a:3": {
+  "terms": [
+   {
+    "t": "Shape validator",
+    "mem": "Fail before arithmetic",
+    "d": "A check that raises a named error, with the clashing dims, before any multiplication runs."
+   },
+   {
+    "t": "Inner dimension",
+    "mem": "K must agree",
+    "d": "For (M,K) @ (K,N), the last dim of the left must equal the second-last of the right."
+   },
+   {
+    "t": "Output cell",
+    "mem": "Row dot column",
+    "d": "out[i, j] = np.dot(a[i, :], b[:, j])."
+   },
+   {
+    "t": "Batched matmul",
+    "mem": "Weight is shared",
+    "d": "(8,32,80) @ (80,16) gives (8,32,16); the 2-D matrix is reused across the batch axis."
+   }
+  ]
+ },
+ "w6a:4": {
+  "terms": [
+   {
+    "t": "Strides",
+    "mem": "Bytes per step",
+    "d": "Bytes to move per axis; (2,3) float32 in C order has (12, 4)."
+   },
+   {
+    "t": "View",
+    "mem": "Same buffer, new reading",
+    "d": "A tensor that shares memory with its source; writes through one show in the other."
+   },
+   {
+    "t": "Contiguous",
+    "mem": "One stride walks it",
+    "d": "C order with no gaps; a transposed array is not, and contiguous() makes a fresh copy."
+   },
+   {
+    "t": "Reshape minus one",
+    "mem": "Infer this axis",
+    "d": "-1 is filled in from numel; reshape(2, -1) on 6 elements gives (2,3)."
+   }
+  ]
+ },
+ "w6a:5": {
+  "terms": [
+   {
+    "t": "axis",
+    "mem": "The axis that vanishes",
+    "d": "The dimension that is collapsed; axis=None collapses all of them to a 0-D result."
+   },
+   {
+    "t": "keepdims",
+    "mem": "Keep a size-1 axis",
+    "d": "Leaves the reduced axis as length 1 so the result still broadcasts against the input."
+   },
+   {
+    "t": "AxisError",
+    "mem": "Out of range, from NumPy",
+    "d": "Raised for a bad axis; a subclass of ValueError and IndexError, so you write no code for it."
+   }
+  ]
+ },
+ "w6b:0": {
+  "terms": [
+   {
+    "t": "Inner size",
+    "mem": "Inner sizes meet and vanish",
+    "d": "In (m,n)@(n,p) the n must match and disappears; (m,p) survives."
+   },
+   {
+    "t": "Dot product",
+    "mem": "One cell, one dot",
+    "d": "Entry (i,j) is row i of A dotted with column j of B."
+   },
+   {
+    "t": "Composition",
+    "mem": "B first, then A",
+    "d": "AB applied to x means apply B, then A."
+   }
+  ]
+ },
+ "w6b:1": {
+  "terms": [
+   {
+    "t": "Broadcasting",
+    "mem": "Align right, stretch ones",
+    "d": "Shapes are compared from the right; equal, or 1, or missing is allowed."
+   },
+   {
+    "t": "Stride 0",
+    "mem": "Repeat without copying",
+    "d": "A size-1 axis is read again and again instead of being copied."
+   },
+   {
+    "t": "Outer sum",
+    "mem": "(n,1) meets (1,n)",
+    "d": "Two size-1 axes expand into an n by n grid."
+   }
+  ]
+ },
+ "w6b:2": {
+  "terms": [
+   {
+    "t": "Linear layer",
+    "mem": "Y = XW + b",
+    "d": "A batch X times weights W, plus a bias row added to every example."
+   },
+   {
+    "t": "Parameter count",
+    "mem": "d_in times d_out, plus d_out",
+    "d": "Weights plus biases; the batch size is absent."
+   },
+   {
+    "t": "nn.Linear storage",
+    "mem": "Stored transposed",
+    "d": "weight is (d_out,d_in) and the layer computes x @ weight.T + bias."
+   }
+  ]
+ },
+ "w6b:3": {
+  "terms": [
+   {
+    "t": "Collapse",
+    "mem": "Two linears, one matrix",
+    "d": "(XW1)W2 = X(W1W2), so depth adds nothing without a nonlinearity."
+   },
+   {
+    "t": "Nonlinearity",
+    "mem": "The wall between layers",
+    "d": "A relu between two layers stops them merging into one matrix."
+   },
+   {
+    "t": "Bias fold",
+    "mem": "Bias rides along",
+    "d": "(xW1 + b1)W2 + b2 = x(W1W2) + (b1W2 + b2)."
+   }
+  ]
+ },
+ "w6b:4": {
+  "terms": [
+   {
+    "t": "Axis",
+    "mem": "The axis named is the axis lost",
+    "d": "sum(axis=a) removes axis a from the shape."
+   },
+   {
+    "t": "keepdim",
+    "mem": "Keep the one",
+    "d": "keepdim=True leaves a size-1 axis so the result broadcasts back."
+   },
+   {
+    "t": "Silent wrong axis",
+    "mem": "Square hides it",
+    "d": "Without keepdim a square matrix gives no error and wrong numbers."
+   }
+  ]
+ },
+ "w6c:0": {
+  "terms": [
+   {
+    "t": "Embedding table",
+    "mem": "A weight matrix, not a dictionary",
+    "d": "A V x d matrix of learned weights, random at the start, updated by gradient descent like any other."
+   },
+   {
+    "t": "One-hot lookup",
+    "mem": "Row pick is a matmul",
+    "d": "x E with x one-hot selects row t, so the lookup is linear in E and has a gradient."
+   },
+   {
+    "t": "Sparse gradient",
+    "mem": "Only seen rows move",
+    "d": "dL/dE is nonzero only in rows of tokens present in the batch."
+   }
+  ]
+ },
+ "w6c:1": {
+  "terms": [
+   {
+    "t": "Query",
+    "mem": "What I look for",
+    "d": "A learned projection of a position that is scored against every key."
+   },
+   {
+    "t": "Key",
+    "mem": "What I advertise",
+    "d": "A learned projection that decides how much a position is read."
+   },
+   {
+    "t": "Value",
+    "mem": "What I hand over",
+    "d": "A learned projection carrying the content that gets blended into the output."
+   },
+   {
+    "t": "Soft lookup",
+    "mem": "Blend, not pick",
+    "d": "Softmax weights over all values replace the single exact-match read of a dictionary."
+   }
+  ]
+ },
+ "w6c:2": {
+  "terms": [
+   {
+    "t": "Dot-product variance",
+    "mem": "Grows with d_k",
+    "d": "For unit-variance independent entries, q . k has variance d_k."
+   },
+   {
+    "t": "Scale factor",
+    "mem": "Divide by root d_k",
+    "d": "Restores unit variance so scores do not depend on the key dimension."
+   },
+   {
+    "t": "Softmax saturation",
+    "mem": "One-hot, no gradient",
+    "d": "Large score gaps put almost all weight on one position and make a(1 - a) near zero."
+   }
+  ]
+ },
+ "w6d:0": {
+  "terms": [
+   {
+    "t": "Primary key",
+    "mem": "one key, one row",
+    "d": "Column(s) that identify a row; unique, and not NULL (add NOT NULL in SQLite for non-integer keys)."
+   },
+   {
+    "t": "Surrogate key",
+    "mem": "id never changes",
+    "d": "A meaningless integer or UUID used as the identity; references point at it."
+   },
+   {
+    "t": "Composite key",
+    "mem": "unique as a pair",
+    "d": "PK(a, b) is unique per pair, not per column."
+   },
+   {
+    "t": "Unique constraint",
+    "mem": "second rule",
+    "d": "A uniqueness rule on a non-key column such as email."
+   }
+  ]
+ },
+ "w6d:1": {
+  "terms": [
+   {
+    "t": "Foreign key",
+    "mem": "pointer to a key",
+    "d": "A column holding another table's primary key, enforced by REFERENCES."
+   },
+   {
+    "t": "Dangling key",
+    "mem": "pointer to nothing",
+    "d": "A child whose pointer matches no parent row."
+   },
+   {
+    "t": "PRAGMA foreign_keys",
+    "mem": "off by default",
+    "d": "SQLite only enforces foreign keys after this is switched on per connection."
+   }
+  ]
+ },
+ "w6d:2": {
+  "terms": [
+   {
+    "t": "Join table",
+    "mem": "one row, one pair",
+    "d": "A table with two foreign keys whose pair is the primary key, linking many-to-many."
+   },
+   {
+    "t": "Leading column",
+    "mem": "index starts left",
+    "d": "A composite index serves lookups that start from its first column."
+   },
+   {
+    "t": "Relationship column",
+    "mem": "describes the pair",
+    "d": "A column such as joined_at that belongs on the join table."
+   }
+  ]
+ },
+ "w6d:3": {
+  "terms": [
+   {
+    "t": "Update anomaly",
+    "mem": "fix one, miss one",
+    "d": "A repeated fact changed in some rows and not others, so the data contradicts itself."
+   },
+   {
+    "t": "1NF",
+    "mem": "one value per cell",
+    "d": "No lists inside a column."
+   },
+   {
+    "t": "3NF",
+    "mem": "key, whole key, nothing else",
+    "d": "Non-key columns depend on the key and on nothing but the key."
+   }
+  ]
+ },
+ "w6e:0": {
+  "terms": [
+   {
+    "t": "Definition",
+    "mem": "the frozen template",
+    "d": "A versioned DAG of steps. (definition_id, version) never changes once published, and each run pins one version."
+   },
+   {
+    "t": "Run",
+    "mem": "one execution",
+    "d": "One execution of a definition, with its own run_id. The workflow_id is the stable business key across runs."
+   },
+   {
+    "t": "Job",
+    "mem": "step in a run",
+    "d": "One step instance inside a run, keyed (run_id, step_name), carrying the state machine."
+   },
+   {
+    "t": "Attempt",
+    "mem": "one try, kept forever",
+    "d": "One try at a job, keyed (job_id, attempt_no), holding worker, time and error as history."
+   }
+  ]
+ },
+ "w6e:1": {
+  "terms": [
+   {
+    "t": "pending_deps",
+    "mem": "parents left",
+    "d": "Per-job count of unfinished parents. Zero means the job is ready to release."
+   },
+   {
+    "t": "Kahn's algorithm",
+    "mem": "peel the roots",
+    "d": "Take nodes with in-degree zero, remove them, repeat. Consuming fewer than N nodes proves a cycle."
+   },
+   {
+    "t": "Fan-in",
+    "mem": "join",
+    "d": "A node with several parents, so pending_deps starts above 1 and it waits for all of them."
+   },
+   {
+    "t": "Conditional completion",
+    "mem": "check rows affected",
+    "d": "Mark SUCCEEDED only WHERE state = 'RUNNING', so a retried callback changes nothing and decrements nothing."
+   }
+  ]
+ },
+ "w6e:2": {
+  "terms": [
+   {
+    "t": "Dual write",
+    "mem": "two places, one crash",
+    "d": "Updating the database and the queue as two separate steps, so a crash between them loses or invents work."
+   },
+   {
+    "t": "Transactional outbox",
+    "mem": "message rides the commit",
+    "d": "The message is a row written in the same transaction as the state change. A relay publishes it afterwards."
+   },
+   {
+    "t": "Idempotency key",
+    "mem": "same key, one effect",
+    "d": "A key such as job_id that lets a receiver recognise a repeat and skip its side effect."
+   },
+   {
+    "t": "At-least-once",
+    "mem": "never lost, maybe twice",
+    "d": "Delivery guarantee of the relay. Paired with an idempotent handler it gives an exactly-once effect."
+   }
+  ]
+ },
+ "w7a:0": {
+  "terms": [
+   {
+    "t": "Phase 0",
+    "mem": "stubs gate everything",
+    "d": "The first check of tren module test: the notebook must hold no unsolved stubs, or nothing else runs."
+   },
+   {
+    "t": "test versus complete",
+    "mem": "complete exports",
+    "d": "test only checks; complete tests, exports to the trentorch package and updates progress."
+   },
+   {
+    "t": "Progressive test",
+    "mem": "old bugs come back",
+    "d": "test_0N_*_progressive imports earlier modules, so a bug in module 01 can fail module 03."
+   },
+   {
+    "t": "Tests-first",
+    "mem": "expected value first",
+    "d": "Write the expected number by hand before the code, so a failure is a real red."
+   }
+  ]
+ },
+ "w7a:1": {
+  "terms": [
+   {
+    "t": "Affine map",
+    "mem": "xW plus b",
+    "d": "A matrix product plus a bias. Composing affine maps gives another affine map."
+   },
+   {
+    "t": "Collapse",
+    "mem": "W1 times W2 is one W",
+    "d": "Without a nonlinearity, depth adds no expressive power."
+   },
+   {
+    "t": "XOR",
+    "mem": "no single line",
+    "d": "Output 0,1,1,0 on the four binary inputs; not linearly separable."
+   },
+   {
+    "t": "Universal approximation",
+    "mem": "wide enough, one bend layer",
+    "d": "One wide hidden nonlinear layer approximates any continuous function on a compact set."
+   }
+  ]
+ },
+ "w7a:2": {
+  "terms": [
+   {
+    "t": "Saturation",
+    "mem": "flat means silent",
+    "d": "Where the curve is flat the derivative is near 0 and the unit stops learning."
+   },
+   {
+    "t": "Dead ReLU",
+    "mem": "always negative, never updates",
+    "d": "A unit whose pre-activation is below 0 for every input has gradient exactly 0."
+   },
+   {
+    "t": "GELU",
+    "mem": "x times sigmoid 1.702x",
+    "d": "Smooth ReLU-like activation used in transformers; TrenTorch builds it with the 1.702 approximation."
+   },
+   {
+    "t": "Overflow in exp",
+    "mem": "inf, then 0.0 with a warning",
+    "d": "np.exp(1000) is inf; 1/(1+inf) is 0.0, right by luck, and numpy warns."
+   }
+  ]
+ },
+ "w7a:3": {
+  "terms": [
+   {
+    "t": "keepdims",
+    "mem": "keep the 1, broadcast per row",
+    "d": "Keeps the reduced axis with length 1 so the result broadcasts back over that axis."
+   },
+   {
+    "t": "Max shift",
+    "mem": "subtract the row max",
+    "d": "softmax(x - m) equals softmax(x), and the largest exponent becomes 0, so exp cannot overflow."
+   },
+   {
+    "t": "Shift invariance",
+    "mem": "add c, nothing changes",
+    "d": "softmax(x + c) == softmax(x). The test that catches a wrong axis where sum-to-1 passes."
+   }
+  ]
+ },
+ "w7a:4": {
+  "terms": [
+   {
+    "t": "Weight layout",
+    "mem": "ours in-out, torch out-in",
+    "d": "TrenTorch stores (in,out) and computes x @ W; PyTorch stores (out,in) and computes x @ W.T."
+   },
+   {
+    "t": "Parameter count",
+    "mem": "in times out, plus out",
+    "d": "in*out + out with bias, in*out without. Linear(80,16) has 1,296."
+   },
+   {
+    "t": "sqrt(1/in) scale",
+    "mem": "keeps std at 1",
+    "d": "Weights N(0,1) times sqrt(1/in) give output variance 1 for unit-variance input."
+   },
+   {
+    "t": "Init test",
+    "mem": "std near 1, tolerance 0.1",
+    "d": "Push N(0,1) input through a fresh layer and check the output std; catches a missing sqrt or wrong fan."
+   }
+  ]
+ },
+ "w7a:5": {
+  "terms": [
+   {
+    "t": "Inverted dropout",
+    "mem": "scale up while training",
+    "d": "Divide survivors by 1-p during training so the expected output equals the input and eval needs no change."
+   },
+   {
+    "t": "training flag",
+    "mem": "default is train",
+    "d": "Dropout.forward(x, training=True): validation must pass training=False explicitly."
+   },
+   {
+    "t": "Sequential",
+    "mem": "fold layers, gather params",
+    "d": "Runs layers in order, forwards training by signature, and concatenates each layer's parameters()."
+   },
+   {
+    "t": "Fresh mask",
+    "mem": "new draw each call",
+    "d": "Reusing one mask shrinks the network permanently."
+   }
+  ]
+ },
+ "w7b:0": {
+  "terms": [
+   {
+    "t": "Base rate",
+    "mem": "Who is in the room",
+    "d": "How common the condition is before the test; it sets the size of the groups the test then splits."
+   },
+   {
+    "t": "Likelihood ratio",
+    "mem": "The test's multiplier",
+    "d": "s/f: the factor a positive result applies to your prior odds."
+   },
+   {
+    "t": "Posterior",
+    "mem": "After the evidence",
+    "d": "P(condition | result), the number you actually want."
+   }
+  ]
+ },
+ "w7b:1": {
+  "terms": [
+   {
+    "t": "Logit",
+    "mem": "Raw score",
+    "d": "An unnormalised real score for a class; softmax turns a vector of them into a distribution."
+   },
+   {
+    "t": "Shift invariance",
+    "mem": "Only gaps count",
+    "d": "Adding a constant to every logit leaves softmax unchanged."
+   },
+   {
+    "t": "Temperature",
+    "mem": "Sharpness knob",
+    "d": "Divide logits by T: small T approaches argmax, large T approaches uniform."
+   }
+  ]
+ },
+ "w7b:2": {
+  "terms": [
+   {
+    "t": "Log-sum-exp",
+    "mem": "Smooth max",
+    "d": "log of the sum of exponentials; it sits between max z and max z + log k."
+   },
+   {
+    "t": "Max shift",
+    "mem": "Biggest exponent is 0",
+    "d": "Subtract m = max z so the largest term is e^0 = 1 and nothing overflows."
+   },
+   {
+    "t": "Log-softmax",
+    "mem": "z minus LSE",
+    "d": "log p_i = z_i - LSE(z), computed in one fused step."
+   }
+  ]
+ },
+ "w7b:3": {
+  "terms": [
+   {
+    "t": "Variance rule",
+    "mem": "n times Var(w)",
+    "d": "Var(y) = n_in Var(w) Var(x) for independent zero-mean w and x."
+   },
+   {
+    "t": "Vanishing and exploding signal",
+    "mem": "Factor per layer, to the depth",
+    "d": "A per-layer factor away from 1 grows or shrinks exponentially with depth."
+   },
+   {
+    "t": "Symmetry breaking",
+    "mem": "Zero means clones",
+    "d": "Identical initial weights give identical gradients, so neurons never differ."
+   }
+  ]
+ },
+ "w7b:4": {
+  "terms": [
+   {
+    "t": "Xavier (Glorot)",
+    "mem": "Two over fan sum",
+    "d": "Var(w) = 2/(n_in+n_out); balances forward and backward variance, suits tanh."
+   },
+   {
+    "t": "He (Kaiming)",
+    "mem": "Two over fan-in",
+    "d": "Var(w) = 2/n_in; the 2 pays back the half ReLU removes."
+   },
+   {
+    "t": "Fan-in",
+    "mem": "Inputs per neuron",
+    "d": "n_in, the number of terms summed in each output."
+   }
+  ]
+ },
+ "w7c:0": {
+  "terms": [
+   {
+    "t": "Source",
+    "mem": "the buzz",
+    "d": "Vocal-fold vibration at F0 with harmonics at k F0. It sets pitch."
+   },
+   {
+    "t": "Filter",
+    "mem": "the room shape",
+    "d": "The vocal tract response. Its peaks are the formants, and it sets which frequencies are loud."
+   },
+   {
+    "t": "Formant",
+    "mem": "envelope peak",
+    "d": "A resonance peak of the tract response, labelled F1, F2, F3."
+   },
+   {
+    "t": "Vocoder",
+    "mem": "F0 plus envelope in",
+    "d": "Synthesis from F0, a spectral envelope and aperiodicity. WORLD keeps them separate."
+   }
+  ]
+ },
+ "w7c:1": {
+  "terms": [
+   {
+    "t": "Quarter-wave tube",
+    "mem": "closed one end, open the other",
+    "d": "A tube that resonates at odd multiples of c / 4L, the model of the vocal tract."
+   },
+   {
+    "t": "Tract length",
+    "mem": "1/L scaling",
+    "d": "Shorter tract, every formant higher by the same ratio."
+   },
+   {
+    "t": "VTLN",
+    "mem": "warp to normalise",
+    "d": "Vocal tract length normalisation: warp the frequency axis so speakers of different lengths match."
+   }
+  ]
+ },
+ "w7c:2": {
+  "terms": [
+   {
+    "t": "Harmonic",
+    "mem": "k times F0",
+    "d": "A multiple of the fundamental. Harmonics are spaced F0 apart and sample the envelope."
+   },
+   {
+    "t": "Spectral tilt",
+    "mem": "slope of the dots",
+    "d": "Slope of harmonic level against frequency, fitted to the harmonic peaks."
+   },
+   {
+    "t": "Envelope",
+    "mem": "the curve under the dots",
+    "d": "The smooth tract response that the harmonics sample."
+   },
+   {
+    "t": "Hold one side fixed",
+    "mem": "vary one thing",
+    "d": "Test a measure by changing only the source (or only the filter) and seeing which axis moves."
+   }
+  ]
+ },
+ "w7e:0": {
+  "terms": [
+   {
+    "t": "WAITING state",
+    "mem": "a row, not a thread",
+    "d": "The job state while an outside party holds the clock. No worker is held."
+   },
+   {
+    "t": "Callback token",
+    "mem": "one key, one use",
+    "d": "A random id stored hashed and bound to the job. A conditional update on it makes replays harmless."
+   },
+   {
+    "t": "Durable timer",
+    "mem": "a deadline in the table",
+    "d": "deadline_at stored as data and fired by a scanner, so it survives restarts."
+   },
+   {
+    "t": "Signal",
+    "mem": "a message into history",
+    "d": "An external message a waiting workflow reads. It is how approval arrives."
+   }
+  ]
+ },
+ "w7e:1": {
+  "terms": [
+   {
+    "t": "Lease",
+    "mem": "a claim that expires",
+    "d": "A worker owns a job only until lease_until, unless heartbeats renew it."
+   },
+   {
+    "t": "Fencing token",
+    "mem": "the attempt number",
+    "d": "A value the completion must match, so a stale writer is rejected."
+   },
+   {
+    "t": "Event history",
+    "mem": "the log is the truth",
+    "d": "An append-only list per run. State is a fold over it."
+   },
+   {
+    "t": "Replay",
+    "mem": "redo the code, skip the work",
+    "d": "Re-run deterministic workflow code against history, returning recorded results."
+   }
+  ]
+ },
+ "w7e:2": {
+  "terms": [
+   {
+    "t": "Shard",
+    "mem": "one writer, one run",
+    "d": "A partition by hash of run_id that owns all rows of its runs."
+   },
+   {
+    "t": "Hot run",
+    "mem": "one run, one shard",
+    "d": "A run big enough to saturate its shard. Split it into child runs."
+   },
+   {
+    "t": "Task queue partition",
+    "mem": "spread the polling",
+    "d": "Workers poll named queues, split into partitions to share load."
+   },
+   {
+    "t": "Bulkhead",
+    "mem": "slow cannot starve fast",
+    "d": "Route by job type so one type cannot use all workers."
+   }
+  ]
+ },
+ "w8a:0": {
+  "terms": [
+   {
+    "t": "Tests-first",
+    "mem": "see it red",
+    "d": "Run the module's tests against an empty stub and read the failure before writing code."
+   },
+   {
+    "t": "Export",
+    "mem": "tests import the package",
+    "d": "tren module complete runs the tests, then writes your solution into the trentorch package the tests import."
+   },
+   {
+    "t": "Fail-fast conftest",
+    "mem": "no vacuous green",
+    "d": "A check that Tensor is exported before any test runs, so a missing import cannot pass silently."
+   }
+  ]
+ },
+ "w8a:1": {
+  "terms": [
+   {
+    "t": "Log-sum-exp",
+    "mem": "max plus log of the shifted sum",
+    "d": "LSE(z) = m + log sum e^(z - m) with m the max, so every exponent is at most 0."
+   },
+   {
+    "t": "log_softmax",
+    "mem": "z minus LSE",
+    "d": "log_softmax(z) = z - LSE(z), computed without ever forming a probability."
+   },
+   {
+    "t": "keepdims",
+    "mem": "keep the axis",
+    "d": "Keeps the row max as shape (N, 1) so it broadcasts back across (N, C)."
+   },
+   {
+    "t": "Shift invariance",
+    "mem": "add c, nothing moves",
+    "d": "log_softmax(z + c) equals log_softmax(z) for any constant c."
+   }
+  ]
+ },
+ "w8a:2": {
+  "terms": [
+   {
+    "t": "Reduction",
+    "mem": "what N counts",
+    "d": "MSE divides by the number of elements, CE by the number of rows."
+   },
+   {
+    "t": "Class-index target",
+    "mem": "one integer per row",
+    "d": "CE takes integer labels of shape (N,), not one-hot rows."
+   },
+   {
+    "t": "Finite difference",
+    "mem": "nudge both ways",
+    "d": "(L(z + h) - L(z - h)) / 2h with h = 1e-5 checks an analytic gradient."
+   },
+   {
+    "t": "Gradient oracle",
+    "mem": "the tape answers to it",
+    "d": "The closed-form gradient you write now is what autograd is held to in module 06."
+   }
+  ]
+ },
+ "w8a:3": {
+  "terms": [
+   {
+    "t": "Clipping",
+    "mem": "keep log off zero",
+    "d": "np.clip(p, 1e-7, 1 - 1e-7) so a confident wrong answer costs 16.12, not infinity."
+   },
+   {
+    "t": "pos_weight",
+    "mem": "negatives over positives",
+    "d": "Multiplies the positive term by w = negatives / positives, so both classes carry equal weight."
+   },
+   {
+    "t": "Base-rate floor",
+    "mem": "the loss of the prior",
+    "d": "A constant p = 0.05 on 5% positives scores 0.1985, the number a real model must beat."
+   }
+  ]
+ },
+ "w8a:4": {
+  "terms": [
+   {
+    "t": "Collate",
+    "mem": "stack into a batch",
+    "d": "Takes each position across B samples and stacks along a new axis 0."
+   },
+   {
+    "t": "Short last batch",
+    "mem": "ceil(N / B)",
+    "d": "N = 10 and B = 4 gives batches of 4, 4 and 2."
+   },
+   {
+    "t": "Index shuffle",
+    "mem": "one permutation",
+    "d": "Shuffle one index list, then read X[i] and y[i], so pairs stay together."
+   },
+   {
+    "t": "Generator epoch",
+    "mem": "fresh order each loop",
+    "d": "__iter__ re-runs each epoch, so each epoch draws a new permutation."
+   }
+  ]
+ },
+ "w8a:5": {
+  "terms": [
+   {
+    "t": "Read-time transform",
+    "mem": "random every epoch",
+    "d": "Applied to one sample when it is read, so nothing extra is stored."
+   },
+   {
+    "t": "Padded crop count",
+    "mem": "(P - T + 1) squared",
+    "d": "A 40 wide frame and a 32 window give 9 offsets per axis, 81 crops."
+   },
+   {
+    "t": "Exclusive high",
+    "mem": "integers stops short",
+    "d": "rng.integers(0, high) never returns high, so add 1."
+   },
+   {
+    "t": "Bound test",
+    "mem": "assert the extremes",
+    "d": "Assert max(top) equals padded_h - target_h and min(top) equals 0."
+   }
+  ]
+ },
+ "w8b:0": {
+  "terms": [
+   {
+    "t": "Jacobian",
+    "mem": "every output against every input",
+    "d": "The k x k matrix of dp_i/dz_j for softmax: J = diag(p) - p p^T."
+   },
+   {
+    "t": "Kronecker delta",
+    "mem": "1 on the diagonal",
+    "d": "delta_ij is 1 when i = j and 0 otherwise; it makes one formula cover diagonal and off-diagonal."
+   },
+   {
+    "t": "Null space",
+    "mem": "the direction nothing moves",
+    "d": "Adding the same constant to all logits changes no probability, so the all-ones vector maps to zero."
+   }
+  ]
+ },
+ "w8b:1": {
+  "terms": [
+   {
+    "t": "p minus y",
+    "mem": "prediction minus target",
+    "d": "The gradient of softmax cross-entropy on the logits; each entry lies in [-1, 1]."
+   },
+   {
+    "t": "Fused softmax and loss",
+    "mem": "never split them",
+    "d": "Computing the loss from raw logits gives a clean gradient and avoids taking log of a rounded probability."
+   },
+   {
+    "t": "Batch mean",
+    "mem": "divide by n once",
+    "d": "For n examples averaged, dL/dZ = (P - Y)/n."
+   }
+  ]
+ },
+ "w8b:2": {
+  "terms": [
+   {
+    "t": "Saturation",
+    "mem": "flat ends of the S-curve",
+    "d": "When a is near 0 or 1 the slope a(1 - a) is near 0, so gradients through it vanish."
+   },
+   {
+    "t": "Learning slowdown",
+    "mem": "most wrong, slowest to fix",
+    "d": "Under MSE on a sigmoid the update shrinks exactly where the error is largest."
+   },
+   {
+    "t": "Slope cancellation",
+    "mem": "the log pays the slope back",
+    "d": "The 1/(a(1 - a)) from log a cancels the sigmoid slope, leaving a - y."
+   }
+  ]
+ },
+ "w8b:3": {
+  "terms": [
+   {
+    "t": "Negative log-likelihood",
+    "mem": "log the product, flip the sign",
+    "d": "Maximising the product of p_c over examples equals minimising the sum of -log p_c."
+   },
+   {
+    "t": "Nats",
+    "mem": "natural-log bits",
+    "d": "The unit of -log p when the log is natural; log2 gives bits."
+   },
+   {
+    "t": "Initial loss check",
+    "mem": "log k at step 0",
+    "d": "A uniform guess over k classes costs log k, so 10 classes should print about 2.303."
+   }
+  ]
+ },
+ "w8c:0": {
+  "terms": [
+   {
+    "t": "Vanishing gradient",
+    "mem": "A long product of small numbers.",
+    "d": "The gradient reaching early layers shrinks exponentially because each layer's Jacobian multiplies it by a factor below 1 in size."
+   },
+   {
+    "t": "Jacobian J_l",
+    "mem": "One layer's local slope, as a matrix.",
+    "d": "The matrix of derivatives of layer l+1's output with respect to layer l's output. Backprop multiplies one per layer."
+   },
+   {
+    "t": "Sigmoid derivative bound",
+    "mem": "Never above one quarter.",
+    "d": "s'(z) = s(z)(1 - s(z)) peaks at 1/4 when z = 0, so every sigmoid layer shrinks the gradient by at least a factor of 4 times |w|."
+   }
+  ]
+ },
+ "w8c:1": {
+  "terms": [
+   {
+    "t": "Residual block",
+    "mem": "Output = input + a correction.",
+    "d": "y = x + F(x). The block learns only what to add to its input."
+   },
+   {
+    "t": "Identity path",
+    "mem": "The wire with no weights.",
+    "d": "The skip route from output to input. Its gradient is exactly I, so it never shrinks with depth."
+   },
+   {
+    "t": "Unrolled sum",
+    "mem": "Input plus all the corrections.",
+    "d": "x_L = x_0 + sum of F_i(x_i). Every layer's output is the input plus the contributions added so far."
+   },
+   {
+    "t": "(1 + a)^L",
+    "mem": "Near 1 stays near 1.",
+    "d": "The residual stack's scalar gradient factor, against a^L for a plain stack. It does not vanish for small a, but can grow for large a."
+   }
+  ]
+ },
+ "w8c:2": {
+  "terms": [
+   {
+    "t": "LayerNorm",
+    "mem": "Normalise one token across its features.",
+    "d": "Rescales each token's vector to zero mean and unit variance over the feature dimension, then applies a learned scale and shift."
+   },
+   {
+    "t": "Post-norm",
+    "mem": "Norm after the add.",
+    "d": "x_{l+1} = LN(x_l + F(x_l)). The norm sits on the skip path. The original Transformer layout."
+   },
+   {
+    "t": "Pre-norm",
+    "mem": "Norm inside the branch.",
+    "d": "x_{l+1} = x_l + F(LN(x_l)). The skip path stays a plain identity. GPT-2 and most later models use it."
+   },
+   {
+    "t": "Final norm (ln_f)",
+    "mem": "Tidy the stream before the head.",
+    "d": "A last LayerNorm before the output head, needed in pre-norm because the stream's variance grows with depth."
+   }
+  ]
+ },
+ "w8d:0": {
+  "terms": [
+   {
+    "t": "INNER JOIN",
+    "mem": "only the pairs",
+    "d": "Keeps rows that have a partner on both sides; unmatched rows vanish."
+   },
+   {
+    "t": "LEFT JOIN",
+    "mem": "keep the left",
+    "d": "Keeps every left row; right columns are NULL when no match."
+   },
+   {
+    "t": "Anti-join",
+    "mem": "no match",
+    "d": "Rows with no partner: LEFT JOIN ... IS NULL or NOT EXISTS."
+   }
+  ]
+ },
+ "w8d:1": {
+  "terms": [
+   {
+    "t": "Referential integrity",
+    "mem": "no dangling pointer",
+    "d": "Every foreign key points at a row that exists."
+   },
+   {
+    "t": "ON DELETE CASCADE",
+    "mem": "delete the tree",
+    "d": "Removing a parent removes its children, recursively."
+   },
+   {
+    "t": "Orphan",
+    "mem": "child without a parent",
+    "d": "A row whose foreign key points at nothing, left by a missing cascade or checks off."
+   }
+  ]
+ },
+ "w8d:2": {
+  "terms": [
+   {
+    "t": "Reverse index",
+    "mem": "parent -> children",
+    "d": "A dict built in one pass that lists each parent's children."
+   },
+   {
+    "t": "Hash join",
+    "mem": "build, then probe",
+    "d": "Hash one side, look up from the other: O(N + M)."
+   },
+   {
+    "t": "Nested loop",
+    "mem": "N times M",
+    "d": "Compare every pair; the cost the index avoids."
+   }
+  ]
+ },
+ "w8d:3": {
+  "terms": [
+   {
+    "t": "Multi-source BFS",
+    "mem": "many seeds first",
+    "d": "One queue started with every dropped row, each row visited once."
+   },
+   {
+    "t": "Visited set",
+    "mem": "dropped is the set",
+    "d": "Membership check that prevents re-queueing and cycles."
+   },
+   {
+    "t": "Cascade direction",
+    "mem": "parent to child only",
+    "d": "Edges run downward, so a cascade never climbs to a parent."
+   }
+  ]
+ },
+ "w9a:0": {
+  "terms": [
+   {
+    "t": "Function",
+    "mem": "one op, one apply",
+    "d": "Holds saved tensors; apply returns one gradient per input."
+   },
+   {
+    "t": "Accumulate",
+    "mem": "+= never =",
+    "d": "A reused node receives the sum of its path gradients."
+   },
+   {
+    "t": "Pending count",
+    "mem": "wait for every consumer",
+    "d": "Consumer slots of a node; it propagates only at 0."
+   },
+   {
+    "t": "retain_graph",
+    "mem": "keep the tape",
+    "d": "Stops backward from freeing saved tensors."
+   }
+  ]
+ },
+ "w9a:1": {
+  "terms": [
+   {
+    "t": "Save the output",
+    "mem": "y is enough",
+    "d": "Sigmoid and tanh slopes are written in y."
+   },
+   {
+    "t": "ReLU kink",
+    "mem": "0 by convention",
+    "d": "No derivative at 0; keep tests off it."
+   },
+   {
+    "t": "Constant wrap",
+    "mem": "line up the tuple",
+    "d": "Wrap scalars so saved and returned tuples match."
+   }
+  ]
+ },
+ "w9a:2": {
+  "terms": [
+   {
+    "t": "swapaxes",
+    "mem": "last two only",
+    "d": "Batched transpose without moving the batch axis."
+   },
+   {
+    "t": "Broadcast reduction",
+    "mem": "sum what was stretched",
+    "d": "Sums a gradient back to its tensor's shape."
+   },
+   {
+    "t": "keepdims",
+    "mem": "keep the 1",
+    "d": "Keeps singleton axes so shapes stay aligned."
+   }
+  ]
+ },
+ "w9a:3": {
+  "terms": [
+   {
+    "t": "Stable softmax",
+    "mem": "minus the max",
+    "d": "Subtract the row max so exp never overflows."
+   },
+   {
+    "t": "p minus y",
+    "mem": "softmax and log together",
+    "d": "The fused cross-entropy gradient, divided by B."
+   },
+   {
+    "t": "One-hot",
+    "mem": "row index, class index",
+    "d": "out[arange(B), t] = 1."
+   }
+  ]
+ },
+ "w9a:4": {
+  "terms": [
+   {
+    "t": "Centred difference",
+    "mem": "bump both ways",
+    "d": "(f(x+e) - f(x-e)) / 2e, error of order e^2."
+   },
+   {
+    "t": "eps from dtype",
+    "mem": "eps_mach to the 1/3",
+    "d": "About 1e-3 for float32, 1e-5 for float64."
+   },
+   {
+    "t": "Relative error",
+    "mem": "scale by the size",
+    "d": "|a - n| over the larger of the two, plus atol."
+   }
+  ]
+ },
+ "w9a:5": {
+  "terms": [
+   {
+    "t": "no_grad",
+    "mem": "save, set, restore",
+    "d": "Turns recording off and restores the old flag on exit."
+   },
+   {
+    "t": "In-place hazard",
+    "mem": "same object, not a copy",
+    "d": "Editing .data of a live graph changes what backward reads."
+   },
+   {
+    "t": "detach",
+    "mem": "new Tensor from .data",
+    "d": "Cuts the graph; shares storage in PyTorch."
+   }
+  ]
+ },
+ "w9b:0": {
+  "terms": [
+   {
+    "t": "Upstream gradient",
+    "mem": "the arrow coming down",
+    "d": "dL/dy arriving at a node from above."
+   },
+   {
+    "t": "Local derivative",
+    "mem": "one op, one slope",
+    "d": "Derivative of a node's output with respect to its own input."
+   },
+   {
+    "t": "Fan-out",
+    "mem": "two uses, add",
+    "d": "A value used in several places gets the sum of their gradients."
+   },
+   {
+    "t": "Tape",
+    "mem": "remember the forward",
+    "d": "Stored forward values the backward needs."
+   }
+  ]
+ },
+ "w9b:1": {
+  "terms": [
+   {
+    "t": "Transpose from shape",
+    "mem": "make it fit",
+    "d": "Place the transpose so each gradient has its parameter's shape."
+   },
+   {
+    "t": "dW",
+    "mem": "X^T dY",
+    "d": "Weight gradient of a linear layer."
+   },
+   {
+    "t": "db",
+    "mem": "sum the rows",
+    "d": "Bias gradient, the sum of dY over the batch."
+   }
+  ]
+ },
+ "w9b:2": {
+  "terms": [
+   {
+    "t": "Mask",
+    "mem": "1 where alive",
+    "d": "ReLU's saved 0 or 1 slope per element."
+   },
+   {
+    "t": "Vanishing gradient",
+    "mem": "times 0.25 each layer",
+    "d": "Gradient shrinking through saturating layers."
+   },
+   {
+    "t": "Dead ReLU",
+    "mem": "never fires",
+    "d": "z <= 0 for every example, so no gradient ever."
+   }
+  ]
+ },
+ "w9b:3": {
+  "terms": [
+   {
+    "t": "Backward order",
+    "mem": "reverse of forward",
+    "d": "Loss, last layer, activation mask, first layer."
+   },
+   {
+    "t": "Saved intermediates",
+    "mem": "x, z1, h",
+    "d": "Forward values the backward reads."
+   },
+   {
+    "t": "dh",
+    "mem": "dy W2^T",
+    "d": "Gradient passed back into the hidden layer."
+   }
+  ]
+ },
+ "w9b:4": {
+  "terms": [
+   {
+    "t": "Centred difference",
+    "mem": "look both ways",
+    "d": "(f(w+e) - f(w-e)) / 2e, error O(e^2)."
+   },
+   {
+    "t": "Relative error",
+    "mem": "scale-free gap",
+    "d": "|a - n| / max(|a|, |n|)."
+   },
+   {
+    "t": "Kink",
+    "mem": "corner at zero",
+    "d": "A point where ReLU has no derivative, so checks can disagree."
+   }
+  ]
+ },
+ "w9c:0": {
+  "terms": [
+   {
+    "t": "Permutation equivariance",
+    "mem": "shuffle in, shuffle out",
+    "d": "Attn(PX) = P Attn(X): reordering the inputs only reorders the outputs, so attention alone has no sense of order."
+   },
+   {
+    "t": "Learned absolute positions",
+    "mem": "a trained row per index",
+    "d": "A table P of size L_max x d added to embeddings. Strong in range, no row exists beyond L_max."
+   },
+   {
+    "t": "Causal mask",
+    "mem": "count, not order",
+    "d": "Row i sees tokens 1 to i. It reveals how many tokens are visible, not the order among them."
+   }
+  ]
+ },
+ "w9c:1": {
+  "terms": [
+   {
+    "t": "Frequency ladder",
+    "mem": "clock hands",
+    "d": "Geometrically spaced frequencies w_i = 10000^(-2i/d): fast pairs split neighbours, slow pairs split distant positions."
+   },
+   {
+    "t": "Shift as rotation",
+    "mem": "k is a fixed turn",
+    "d": "PE(pos+k) is a 2x2 rotation by w k of PE(pos), with a matrix that depends on k only."
+   },
+   {
+    "t": "Sinusoid dot product",
+    "mem": "cos of the gap",
+    "d": "PE(p) . PE(q) = sum cos(w_i (p - q)), a function of the gap alone."
+   }
+  ]
+ },
+ "w9c:2": {
+  "terms": [
+   {
+    "t": "RoPE",
+    "mem": "turn q and k by position",
+    "d": "Rotate each q and k pair by an angle proportional to its position, after projection, in every layer."
+   },
+   {
+    "t": "Relative score",
+    "mem": "angles subtract",
+    "d": "q_m . k_n = q^T R((n - m) theta) k: only the gap survives because R(a)^T = R(-a)."
+   },
+   {
+    "t": "Position interpolation",
+    "mem": "squeeze the angles",
+    "d": "A context-extension trick that rescales positions so angles stay inside the trained range."
+   }
+  ]
+ },
+ "w10a:0": {
+  "terms": [
+   {
+    "t": "zero_grad",
+    "mem": "grads to None, not 0",
+    "d": "Sets every p.grad to None, so no gradient yet differs from gradient zero."
+   },
+   {
+    "t": "_extract_gradient",
+    "mem": "one NumPy view",
+    "d": "Shared helper that returns the gradient as an ndarray so the update is not taped."
+   },
+   {
+    "t": "Assign through the Tensor",
+    "mem": "p.data =, not p =",
+    "d": "Rebinding a local name changes nothing the model sees."
+   }
+  ]
+ },
+ "w10a:1": {
+  "terms": [
+   {
+    "t": "Momentum buffer",
+    "mem": "one velocity per param",
+    "d": "v = mu * v + g, created lazily as zeros on first use."
+   },
+   {
+    "t": "Aliasing",
+    "mem": "same array, two names",
+    "d": "If v is g without a copy, scaling v rewrites p.grad."
+   },
+   {
+    "t": "L2 weight decay",
+    "mem": "decay rides the buffer",
+    "d": "Added to g, so momentum keeps applying it on later steps."
+   }
+  ]
+ },
+ "w10a:2": {
+  "terms": [
+   {
+    "t": "Bias correction",
+    "mem": "undo the zero start",
+    "d": "m_hat = m / (1 - b1^t), v_hat = v / (1 - b2^t); t starts at 1."
+   },
+   {
+    "t": "eps placement",
+    "mem": "after the root",
+    "d": "p moves by lr * m_hat / (sqrt(v_hat) + eps)."
+   },
+   {
+    "t": "AdamW",
+    "mem": "decay bypasses m and v",
+    "d": "Weight decay as its own line on p, built from the pure gradient."
+   }
+  ]
+ },
+ "w10a:3": {
+  "terms": [
+   {
+    "t": "Gradient accumulation",
+    "mem": "scale by 1/N",
+    "d": "N backward calls, one step, equals the gradient of a batch N times larger."
+   },
+   {
+    "t": "Global clip",
+    "mem": "one scale for all",
+    "d": "Multiply every gradient by max_norm / total norm; direction is kept."
+   },
+   {
+    "t": "Overfit one batch",
+    "mem": "bug detector",
+    "d": "A model that cannot reach near-zero loss on one batch has a bug."
+   }
+  ]
+ },
+ "w10a:4": {
+  "terms": [
+   {
+    "t": "Weight layout",
+    "mem": "(in, out) vs (out, in)",
+    "d": "TrenTorch computes x @ W; nn.Linear computes x @ W^T + b, so transpose on copy."
+   },
+   {
+    "t": "CrossEntropyLoss",
+    "mem": "logits and indices",
+    "d": "Takes raw logits and class indices and fuses log-softmax."
+   },
+   {
+    "t": "allclose ladder",
+    "mem": "outputs, grads, updates",
+    "d": "Compare in that order; the first mismatch names the bug."
+   }
+  ]
+ },
+ "w10b:0": {
+  "terms": [
+   {
+    "t": "Minibatch gradient",
+    "mem": "A poll, not a census",
+    "d": "Mean of per-example gradients over B examples; unbiased, variance s^2/B."
+   },
+   {
+    "t": "Noise floor",
+    "mem": "Jitter you cannot step below",
+    "d": "Minibatch noise stops loss falling past a point at fixed lr; decay lr to go lower."
+   },
+   {
+    "t": "Epoch",
+    "mem": "One lap of the data",
+    "d": "One pass over all N examples, N/B steps."
+   }
+  ]
+ },
+ "w10b:1": {
+  "terms": [
+   {
+    "t": "Curvature (lambda)",
+    "mem": "How steep the bowl is",
+    "d": "Second derivative along a direction; sets the safe step size."
+   },
+   {
+    "t": "lr < 2/lambda_max",
+    "mem": "Twice the one-step lr",
+    "d": "The cap above which the sharpest direction diverges."
+   },
+   {
+    "t": "Condition number",
+    "mem": "Steep over flat",
+    "d": "lambda_max/lambda_min; large means slow progress on the flat direction."
+   }
+  ]
+ },
+ "w10b:2": {
+  "terms": [
+   {
+    "t": "Velocity",
+    "mem": "Running sum of pushes",
+    "d": "v = beta v + g; agreeing gradients grow it, flipping ones cancel."
+   },
+   {
+    "t": "Effective lr",
+    "mem": "lr over (1 - beta)",
+    "d": "Steady-state step scale for a constant gradient."
+   },
+   {
+    "t": "beta",
+    "mem": "Memory dial",
+    "d": "Window of about 1/(1-beta) steps."
+   }
+  ]
+ },
+ "w10b:3": {
+  "terms": [
+   {
+    "t": "First moment m",
+    "mem": "Momentum average",
+    "d": "Running average of the gradient."
+   },
+   {
+    "t": "Second moment v",
+    "mem": "Typical size squared",
+    "d": "Running average of g^2; sqrt(v) rescales the step per parameter."
+   },
+   {
+    "t": "Bias correction",
+    "mem": "Undo the cold start",
+    "d": "Divide by (1 - b^t) because m, v begin at 0."
+   },
+   {
+    "t": "Scale invariance",
+    "mem": "Step is about lr",
+    "d": "m_hat/sqrt(v_hat) is about 1, so lr is in weight units."
+   }
+  ]
+ },
+ "w10c:0": {
+  "terms": [
+   {
+    "t": "Batch norm",
+    "mem": "Column average",
+    "d": "Normalise each feature with the batch mean and variance, then scale and shift with gamma and beta."
+   },
+   {
+    "t": "gamma and beta",
+    "mem": "Undo button",
+    "d": "Learned scale and shift that let the layer recover any mean and variance it prefers."
+   },
+   {
+    "t": "Running statistics",
+    "mem": "Saved averages",
+    "d": "Moving averages of batch mean and variance kept in training and used at eval."
+   },
+   {
+    "t": "eval()",
+    "mem": "Switch to saved",
+    "d": "Mode that stops using batch statistics, so a prediction no longer depends on its batch."
+   }
+  ]
+ },
+ "w10c:1": {
+  "terms": [
+   {
+    "t": "Internal covariate shift",
+    "mem": "Moving floor",
+    "d": "The original explanation: layer input distributions change as earlier layers update. Later work shows it is not the cause."
+   },
+   {
+    "t": "Smoother loss",
+    "mem": "Safe big steps",
+    "d": "Batch norm makes loss and gradients change less per step, so a larger learning rate stays stable."
+   },
+   {
+    "t": "Scale invariance",
+    "mem": "Norm cancels",
+    "d": "BN(aWx) = BN(Wx), so the effective step on W goes as eta / ||W||^2."
+   }
+  ]
+ },
+ "w10c:2": {
+  "terms": [
+   {
+    "t": "Batch noise",
+    "mem": "Neighbour jitter",
+    "d": "Each example's output shifts with the other examples in its batch, which regularises mildly."
+   },
+   {
+    "t": "LayerNorm",
+    "mem": "Row average",
+    "d": "Normalise across the features of one example, so there is no batch dependence and train equals eval."
+   },
+   {
+    "t": "Train-eval gap",
+    "mem": "Two behaviours",
+    "d": "Batch norm uses batch statistics in training and running averages at inference, which a small batch makes worse."
+   }
+  ]
+ },
+ "w10d:0": {
+  "terms": [
+   {
+    "t": "Fan-out",
+    "mem": "keys per page",
+    "d": "How many keys one tree page holds. Large fan-out keeps the tree 3 to 4 levels deep."
+   },
+   {
+    "t": "Write amplification",
+    "mem": "every index pays on write",
+    "d": "Each insert, update or delete also changes every index on the table."
+   },
+   {
+    "t": "Expression index",
+    "mem": "index what you search",
+    "d": "An index on lower(email) so a query that uses lower(email) can search the tree."
+   }
+  ]
+ },
+ "w10d:1": {
+  "terms": [
+   {
+    "t": "Leftmost prefix",
+    "mem": "phone book by surname",
+    "d": "A composite index serves queries on its first columns in order, not on later columns alone."
+   },
+   {
+    "t": "Covering index",
+    "mem": "never touch the table",
+    "d": "An index that holds every column the query needs, so no table read is done."
+   },
+   {
+    "t": "SEARCH versus SCAN",
+    "mem": "lookup or full pass",
+    "d": "SEARCH uses an index to jump; SCAN reads every row."
+   }
+  ]
+ },
+ "w10d:2": {
+  "terms": [
+   {
+    "t": "Lost update",
+    "mem": "two reads, two writes, one survives",
+    "d": "Both transactions read the old value and the second write erases the first."
+   },
+   {
+    "t": "Non-repeatable read",
+    "mem": "same query, new answer",
+    "d": "Two reads in one transaction differ because another transaction committed between them."
+   },
+   {
+    "t": "Serialization failure",
+    "mem": "abort and retry",
+    "d": "The database cancels a transaction that cannot be ordered safely; the caller must run it again."
+   }
+  ]
+ },
+ "w10d:3": {
+  "terms": [
+   {
+    "t": "Check-then-act race",
+    "mem": "check is stale at write",
+    "d": "Two steps that another worker can interleave, so the check no longer holds when you act."
+   },
+   {
+    "t": "Upsert",
+    "mem": "insert or fall back",
+    "d": "INSERT ... ON CONFLICT: insert, or do nothing or update when the key already exists."
+   },
+   {
+    "t": "Idempotency key",
+    "mem": "retry is a no-op",
+    "d": "A unique request id stored with the write, so a retry cannot apply twice."
+   }
+  ]
+ }
+}; for (var k in o) { window.SHEETS[k] = o[k]; } })();
+/*M2:END*/

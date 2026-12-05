@@ -280,3 +280,4183 @@ Object.assign(READING, {
   "w5f:3": {"read": [{"label": "microservices.io, Transactional outbox: write the event with the data, relay it after", "url": "https://microservices.io/patterns/data/transactional-outbox.html", "m": 8}], "aieng": [], "sd": [{"p": "multi-step", "t": "outbox", "why": "Each replay result and its event written together, so a crash cannot leave one without the other."}, {"p": "consistency", "t": "exactly-once", "why": "At-least-once delivery plus a keyed overwrite is the exactly-once effect the harness needs."}, {"p": "scaling-writes", "t": "queue-buffer", "why": "The log between the replay workers and the scorers, sized by consumers and watched by lag."}], "figs": ["evalHarness", "idempotencyKey"], "res": [{"kind": "video", "req": true, "label": "Idempotency - What it is and How to Implement it", "url": "https://www.youtube.com/watch?v=XAccGbtl3Z8", "m": 9, "yt": {"id": "XAccGbtl3Z8", "ch": "Alex Hyett"}, "why": "The keyed overwrite that makes the scorer safe when a batch is read twice."}, {"kind": "video", "req": false, "label": "Message Queues in System Design Interviews w/ Meta Staff Engineer", "url": "https://www.youtube.com/watch?v=1ISRd0bS714", "m": 27, "yt": {"id": "1ISRd0bS714", "ch": "Hello Interview"}, "why": "A full walk through scaling, retries and dead-letter handling around a queue in a design round. Long: optional."}, {"kind": "read", "req": true, "label": "microservices.io: transactional outbox", "url": "https://microservices.io/patterns/data/transactional-outbox.html", "m": 8, "why": "The write side: the event goes in the same transaction as the data, and a relay publishes it."}]},
   "w5f:4": {"read": [{"label": "Hello Interview, Kafka deep dive: when to use Kafka in your interview", "url": "https://www.hellointerview.com/learn/system-design/deep-dives/kafka", "m": 8}], "aieng": [], "sd": [{"p": "consistency", "t": "event-sourcing", "why": "The refuse-or-choose call at the end of the check."}, {"p": "consistency", "t": "exactly-once", "why": "Why a broker's exactly-once claim still leaves the consumer's effect to you."}], "res": [{"kind": "video", "req": true, "label": "When to Use Kafka or RabbitMQ | System Design", "url": "https://www.youtube.com/watch?v=w8xWTIFU4C8", "m": 9, "yt": {"id": "w8xWTIFU4C8", "ch": "Interview Pen"}, "why": "The queue-or-log choice as a decision, the answer this step asks you to say aloud."}, {"kind": "video", "req": false, "label": "Kafka vs. RabbitMQ - who wins and why? Systems Design Interview 0 to 1 with Ex-Google SWE", "url": "https://www.youtube.com/watch?v=_5mu7lZz5X4", "m": 12, "yt": {"id": "_5mu7lZz5X4", "ch": "Jordan has no life"}, "why": "Throughput, ordering and replay weighed against each other, with the trade-offs named."}, {"kind": "read", "req": true, "label": "Hello Interview: Kafka deep dive, when to use Kafka", "url": "https://www.hellointerview.com/learn/system-design/deep-dives/kafka", "m": 8, "why": "The cases where an interviewer expects a log, and the ones where it is too much."}]}
 });
+/*M2:BEGIN*/
+(function (o) { for (var k in o) { READING[k] = o[k]; } })({
+ "wc40:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The Java Story | The Official Documentary",
+    "url": "https://www.youtube.com/watch?v=ZqGSg4b_cZA",
+    "m": 25,
+    "why": "Watch the opening 25 minutes for the early history; skip the rest if short on time.",
+    "yt": {
+     "id": "ZqGSg4b_cZA",
+     "ch": "CultRepo and Java"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "About the Java Technology, Oracle Java Tutorials",
+    "url": "https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html",
+    "m": 8,
+    "why": "The whole page: javac to .class to JVM, platform = JVM + API"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Java (programming language), Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Java_(programming_language)",
+    "m": 6,
+    "why": "History section only: Oak, 1995 release, open sourcing, Oracle"
+   }
+  ]
+ },
+ "wc40:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "How the JVM Actually Works",
+    "url": "https://www.youtube.com/watch?v=bF28LFPjFsI",
+    "m": 7,
+    "why": "The core idea of this step, explained visually.",
+    "yt": {
+     "id": "bF28LFPjFsI",
+     "ch": "ByteByteGo"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "#4 How Java Works",
+    "url": "https://www.youtube.com/watch?v=NHrsLjhjmi4",
+    "m": 13,
+    "why": "Optional depth on the same step.",
+    "yt": {
+     "id": "NHrsLjhjmi4",
+     "ch": "Telusko"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "About the Java Technology, Oracle Java Tutorials",
+    "url": "https://docs.oracle.com/javase/tutorial/getStarted/intro/definition.html",
+    "m": 5,
+    "why": "The javac, .class files and JVM description"
+   }
+  ],
+  "figIdea": "Left-to-right pipeline: Foo.java -> javac -> Foo.class (bytecode) -> class loader + verifier -> interpreter and JIT -> machine code, with a Python strip underneath: foo.py -> .pyc -> interpreter loop."
+ },
+ "wc40:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Just In Time (JIT) Compilers - Computerphile",
+    "url": "https://www.youtube.com/watch?v=d7KHAVaX_Rs",
+    "m": 11,
+    "why": "The core idea of this step, explained visually.",
+    "yt": {
+     "id": "d7KHAVaX_Rs",
+     "ch": "Computerphile"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Just-In-Time Compilation for Java Performance: Recent and Ongoing Improvements",
+    "url": "https://www.youtube.com/watch?v=h45cGYc6xP8",
+    "m": 15,
+    "why": "Watch the opening 15 minutes; the rest is deeper detail.",
+    "yt": {
+     "id": "h45cGYc6xP8",
+     "ch": "Java"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Java Virtual Machine Technology Overview, Oracle JDK 21 documentation",
+    "url": "https://docs.oracle.com/en/java/javase/21/vm/java-virtual-machine-technology-overview.html",
+    "m": 6,
+    "why": "HotSpot adaptive compiler: interpreter, hot spots, inlining (it does not name C1/C2; that detail comes from the video)"
+   }
+  ],
+  "figIdea": "A latency-over-time curve after process start: high while interpreting, drops at C1, drops again at C2, then flat; label the three phases."
+ },
+ "wc40:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "How the Garbage Collector Works in Java, Python, and Go!",
+    "url": "https://www.youtube.com/watch?v=3Kqal7QaCCM",
+    "m": 6,
+    "why": "The core idea of this step, explained visually.",
+    "yt": {
+     "id": "3Kqal7QaCCM",
+     "ch": "ByteByteGo"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Garbage Collection (Mark & Sweep) - Computerphile",
+    "url": "https://www.youtube.com/watch?v=c32zXYAK7CI",
+    "m": 15,
+    "why": "Optional depth on the same step.",
+    "yt": {
+     "id": "c32zXYAK7CI",
+     "ch": "Computerphile"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Introduction to Garbage Collection Tuning, Oracle JDK 21 documentation",
+    "url": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+    "m": 10,
+    "why": "What is GC, generational collection, the throughput cost, default collector"
+   }
+  ],
+  "figIdea": "Heap split into young (eden, two survivor spaces) and old; arrows for allocation, minor GC copy, promotion; a timeline strip showing a stop-the-world gap in request handling."
+ },
+ "wc40:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Who's More Functional: Kotlin, Groovy, Scala, or Java?",
+    "url": "https://www.youtube.com/watch?v=s4zasprvfVE",
+    "m": 20,
+    "why": "Skim the first 20 minutes.",
+    "yt": {
+     "id": "s4zasprvfVE",
+     "ch": "Oracle Learning"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "5 JVM languages in 50 minutes",
+    "url": "https://www.youtube.com/watch?v=7WYWiII2hNo",
+    "m": 15,
+    "why": "Optional depth on the same step.",
+    "yt": {
+     "id": "7WYWiII2hNo",
+     "ch": "Devoxx"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Comparison to Java, Kotlin official documentation",
+    "url": "https://kotlinlang.org/docs/comparison-to-java.html",
+    "m": 8,
+    "why": "What Kotlin fixes and what it lacks versus Java"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Amazon Corretto, AWS",
+    "url": "https://aws.amazon.com/corretto/",
+    "m": 3,
+    "why": "Production use statement"
+   }
+  ],
+  "figIdea": "One bytecode box in the middle with source languages on the left (Java, Kotlin, Scala, Groovy, Clojure) and the JVM on the right; Python shown separately with its own interpreter."
+ },
+ "wc40:5": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "#23 JDK JRE JVM in Java",
+    "url": "https://www.youtube.com/watch?v=s7UgQ7_1KQY",
+    "m": 6,
+    "why": "The core idea of this step, explained visually.",
+    "yt": {
+     "id": "s7UgQ7_1KQY",
+     "ch": "Telusko"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "#4 How Java Works",
+    "url": "https://www.youtube.com/watch?v=NHrsLjhjmi4",
+    "m": 13,
+    "why": "Optional depth on the same step.",
+    "yt": {
+     "id": "NHrsLjhjmi4",
+     "ch": "Telusko"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Maven in 5 Minutes, Apache Maven",
+    "url": "https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html",
+    "m": 10,
+    "why": "Directory layout, the POM, and the mvn package command"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Creating and Using Packages, Oracle Java Tutorials",
+    "url": "https://docs.oracle.com/javase/tutorial/java/package/packages.html",
+    "m": 6,
+    "why": "Primary documentation for this step."
+   }
+  ],
+  "figIdea": "A directory tree: pom.xml, src/main/java/com/example/billing/App.java, src/test/java/..., target/app.jar, with arrows mapping package name to folders and a callout on main."
+ },
+ "wc41:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "NeetCode, Python in 8 minutes (compared to Java)",
+    "url": "https://www.youtube.com/watch?v=emNkJGwcusQ",
+    "m": 8,
+    "why": "Whole video, a side-by-side of the syntax and typing differences",
+    "yt": {
+     "id": "emNkJGwcusQ",
+     "ch": "NeetCode"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Coding with John, .equals() vs. == in Java - The Real Difference",
+    "url": "https://www.youtube.com/watch?v=AoUVdLWLFQw",
+    "m": 9,
+    "why": "Reference versus value equality",
+    "yt": {
+     "id": "AoUVdLWLFQw",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Primitive Data Types",
+    "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+    "m": 10,
+    "why": "The eight primitives, default values, literals"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Autoboxing and Unboxing",
+    "url": "https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html",
+    "m": 8,
+    "why": "Whole page, the unboxing rules"
+   }
+  ],
+  "figIdea": "Two-lane picture: left lane 'int x = 5' stores 5 in the stack slot; right lane 'Integer y = 5' stores an arrow from the stack slot to a heap box holding 5, with a cache band for -128..127. Show == comparing slot contents, so two arrows to different boxes differ."
+ },
+ "wc41:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "ForrestKnight, Learn Java in 15 Minutes (seriously)",
+    "url": "https://www.youtube.com/watch?v=b5l5UodFzMo",
+    "m": 20,
+    "why": "Classes, constructors and access in one pass",
+    "yt": {
+     "id": "b5l5UodFzMo",
+     "ch": "ForrestKnight"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Controlling Access to Members of a Class",
+    "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+    "m": 6,
+    "why": "The visibility table"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Understanding Class Members",
+    "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html",
+    "m": 8,
+    "why": "static fields, methods and constants"
+   }
+  ],
+  "figIdea": "A class box split into 'per instance' (fields, reached by this) and 'per class' (static fields and methods), with a four-row visibility grid: private, package, protected, public against 'same class, same package, subclass elsewhere, anywhere'."
+ },
+ "wc41:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The Code Hard Truth, Abstract Classes vs Interfaces (Java)",
+    "url": "https://www.youtube.com/watch?v=2aQ9Y7bumts",
+    "m": 10,
+    "why": "When to choose which",
+    "yt": {
+     "id": "2aQ9Y7bumts",
+     "ch": "The Code Hard Truth"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Interfaces",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html",
+    "m": 8,
+    "why": "Defining and implementing, default and static methods"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Abstract Methods and Classes",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html",
+    "m": 7,
+    "why": "Abstract classes compared with interfaces"
+   }
+  ],
+  "figIdea": "Three columns for the same 'Notifier' idea: Python duck typing (any object with send), Python ABC/Protocol, and Java interface with implements arrows from EmailNotifier and SqsNotifier, with a caller depending only on the interface box."
+ },
+ "wc41:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Coding with John, Java Polymorphism Fully Explained In 7 Minutes",
+    "url": "https://www.youtube.com/watch?v=jhDUxynEQRI",
+    "m": 8,
+    "why": "Overriding and upcasting",
+    "yt": {
+     "id": "jhDUxynEQRI",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Polymorphism",
+    "url": "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+    "m": 8,
+    "why": "Virtual method invocation and hiding fields"
+   }
+  ],
+  "figIdea": "Class diagram Animal -> Dog, Cat with a call box 'Animal a = new Dog(); a.speak()', one arrow showing the runtime lookup on the object's class (dynamic), and a second pane 'print(Object) vs print(String)' showing the overload chosen by declared type (static)."
+ },
+ "wc41:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Coding with John, Generics In Java - Full Simple Tutorial",
+    "url": "https://www.youtube.com/watch?v=K1iu1kXkVoA",
+    "m": 18,
+    "why": "Generic classes, methods and bounds",
+    "yt": {
+     "id": "K1iu1kXkVoA",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Coding with John, Records In Java - Full Tutorial - The Best New Java Feature You're Not Using",
+    "url": "https://www.youtube.com/watch?v=gJ9DYC-jswo",
+    "m": 14,
+    "why": "Records versus plain classes",
+    "yt": {
+     "id": "gJ9DYC-jswo",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, Type Erasure",
+    "url": "https://docs.oracle.com/javase/tutorial/java/generics/erasure.html",
+    "m": 6,
+    "why": "Erasure of generic types and methods"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "dev.java, Using Record to Model Immutable Data",
+    "url": "https://dev.java/learn/records/",
+    "m": 15,
+    "why": "Compact constructors and record rules"
+   }
+  ],
+  "figIdea": "Two timelines: source code 'List<String> names' passing through the compiler (checks and inserts cast) then bytecode 'List names' (type argument gone) at runtime, with a red cross on 'names instanceof List<String>'. Beside it, a one-line record expanding into the five members it generates."
+ },
+ "wc42:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Visual Computer Science, Java Collections Explained (with examples)",
+    "url": "https://www.youtube.com/watch?v=viTHc_4XfCA",
+    "m": 11,
+    "why": "Watch first.",
+    "yt": {
+     "id": "viTHc_4XfCA",
+     "ch": "Visual Computer Science"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Core Dumped, ARRAYLIST VS LINKEDLIST",
+    "url": "https://www.youtube.com/watch?v=xFMXIgvlgcY",
+    "m": 22,
+    "why": "Optional, a second angle.",
+    "yt": {
+     "id": "xFMXIgvlgcY",
+     "ch": "Core Dumped"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "dev.java, The Collections Framework",
+    "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/",
+    "m": 15,
+    "why": "Read the part on the interface hierarchy."
+   }
+  ],
+  "figIdea": "Tree of the interfaces: Iterable > Collection > List, Set, Queue, with Map beside it (not a Collection), each leaf labelled with its implementation and its get/insert cost."
+ },
+ "wc42:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Code Decode, Equals and Hashcode Contract in Java",
+    "url": "https://www.youtube.com/watch?v=4X5Kgi2VltI",
+    "m": 14,
+    "why": "Watch first.",
+    "yt": {
+     "id": "4X5Kgi2VltI",
+     "ch": "Code Decode"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Java Techie, How HashMap Internally Works in Java With Animation",
+    "url": "https://www.youtube.com/watch?v=1CJbB6SzjVw",
+    "m": 10,
+    "why": "Optional, a second angle.",
+    "yt": {
+     "id": "1CJbB6SzjVw",
+     "ch": "Java Techie"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Javadoc, Object (Java SE 21): equals and hashCode contracts",
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "m": 5,
+    "why": "Read the part on hashCode()."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Javadoc, HashMap (Java SE 21)",
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html",
+    "m": 5,
+    "why": "Read the part on class description: performance, load factor."
+   }
+  ],
+  "figIdea": "Two-step lookup: key goes through hashCode to a bucket array, then equals scans the chain; show the broken case where equal keys hash to different buckets."
+ },
+ "wc42:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Visual Computer Science, Java Streams API Explained (with examples)",
+    "url": "https://www.youtube.com/watch?v=2StXP1XaU04",
+    "m": 19,
+    "why": "Watch first.",
+    "yt": {
+     "id": "2StXP1XaU04",
+     "ch": "Visual Computer Science"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "dev.java, The Stream API",
+    "url": "https://dev.java/learn/api/collections-and-streams/streams/",
+    "m": 20,
+    "why": "Read the part on series from basic concepts to collectors."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Javadoc, java.util.stream package description",
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+    "m": 10,
+    "why": "Read the part on Laziness, Non-interference, Side-effects."
+   }
+  ],
+  "figIdea": "Pipeline strip: source, filter, map, terminal collect, with a note that nothing flows until the terminal box fires, next to the equivalent Python comprehension."
+ },
+ "wc42:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Coding with John, Optionals In Java - Simple Tutorial",
+    "url": "https://www.youtube.com/watch?v=vKVzRbsMnTQ",
+    "m": 16,
+    "why": "Watch first.",
+    "yt": {
+     "id": "vKVzRbsMnTQ",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Devoxx, Optional - The Mother of All Bikesheds by Stuart Marks",
+    "url": "https://www.youtube.com/watch?v=Ej0sss6cq14",
+    "m": 59,
+    "why": "Optional, a second angle.",
+    "yt": {
+     "id": "Ej0sss6cq14",
+     "ch": "Devoxx"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Javadoc, Optional (Java SE 21)",
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
+    "m": 8,
+    "why": "Read the part on API Note on intended use, orElseThrow."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle, Tired of Null Pointer Exceptions? Consider Using Java SE 8's Optional!",
+    "url": "https://www.oracle.com/technical-resources/articles/java/java8-optional.html",
+    "m": 10,
+    "why": "Reference for this step."
+   }
+  ],
+  "figIdea": "Two lanes: a nullable lookup chain with NullPointerException risk at each dot versus the Optional chain map, filter, orElseThrow that always arrives at either a value or a named exception."
+ },
+ "wc42:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Coding with John, Checked vs. Unchecked Exceptions in Java Tutorial",
+    "url": "https://www.youtube.com/watch?v=bCPClyGsVhc",
+    "m": 11,
+    "why": "Watch first.",
+    "yt": {
+     "id": "bCPClyGsVhc",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Telusko, #84 try with resources in Java",
+    "url": "https://www.youtube.com/watch?v=hVQR0ZHFk-o",
+    "m": 9,
+    "why": "Optional, a second angle.",
+    "yt": {
+     "id": "hVQR0ZHFk-o",
+     "ch": "Telusko"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, The Catch or Specify Requirement",
+    "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html",
+    "m": 5,
+    "why": "Reference for this step."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Oracle Java Tutorials, The try-with-resources Statement",
+    "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    "m": 8,
+    "why": "Read the part on Suppressed exceptions."
+   }
+  ],
+  "figIdea": "Throwable tree with the checked branch shaded, and a side-by-side of a Python with block and the try-with-resources block, both showing close order."
+ },
+ "wc42:5": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Coding with John, Java Unit Testing with JUnit - Tutorial",
+    "url": "https://www.youtube.com/watch?v=vZm0lHciFsQ",
+    "m": 22,
+    "why": "Watch first.",
+    "yt": {
+     "id": "vZm0lHciFsQ",
+     "ch": "Coding with John"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Java Brains, JUnit 5 Basics 10 - Using Assertions",
+    "url": "https://www.youtube.com/watch?v=L5RA3KMLG5Y",
+    "m": 8,
+    "why": "Optional, a second angle.",
+    "yt": {
+     "id": "L5RA3KMLG5Y",
+     "ch": "Java Brains"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "JUnit 5 User Guide, Test Classes and Methods",
+    "url": "https://docs.junit.org/current/writing-tests/test-classes-and-methods.html",
+    "m": 8,
+    "why": "Reference for this step."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "JUnit 5 User Guide, Assertions",
+    "url": "https://docs.junit.org/current/writing-tests/assertions.html",
+    "m": 8,
+    "why": "Read the part on assertAll, assertThrows."
+   }
+  ],
+  "figIdea": "A short annotated test class beside its pytest equivalent, with arrows from @BeforeEach to a fixture and from assertThrows to pytest.raises."
+ },
+ "wc43:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Fundamentals of Amazon DynamoDB Single Table Design with Rick Houlihan",
+    "url": "https://www.youtube.com/watch?v=KYy8X8t4MB8",
+    "m": 59,
+    "why": "Watch for how one access pattern list becomes the key layout.",
+    "yt": {
+     "id": "KYy8X8t4MB8",
+     "ch": "Serverless Land"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "AWS re:Invent 2021 - DynamoDB deep dive: Advanced design patterns",
+    "url": "https://www.youtube.com/watch?v=xfxBhvGpoa0",
+    "m": 51,
+    "why": "Worked patterns for GSIs and hierarchical data.",
+    "yt": {
+     "id": "xfxBhvGpoa0",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "NoSQL design for DynamoDB, AWS DynamoDB Developer Guide",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html",
+    "m": 10,
+    "why": "Start from the access patterns."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Condition expressions, AWS DynamoDB Developer Guide",
+    "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html",
+    "m": 10,
+    "why": "attribute_not_exists and conditional puts."
+   }
+  ],
+  "figIdea": "One table drawn as a grid: PK and SK columns, three entity types interleaved, a Query arrow capturing one PK range, and a GSI drawn beside it as a second re-keyed copy."
+ },
+ "wc43:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "AWS re:Invent 2020: Scalable serverless event-driven architectures with SNS, SQS & Lambda",
+    "url": "https://www.youtube.com/watch?v=8zysQqxgj0I",
+    "m": 33,
+    "why": "Queue as buffer between producer and Lambda, retries, DLQs.",
+    "yt": {
+     "id": "8zysQqxgj0I",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Amazon SQS visibility timeout, AWS SQS Developer Guide",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+    "m": 8,
+    "why": "Amazon SQS visibility timeout."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Amazon SQS FIFO queues, AWS SQS Developer Guide",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html",
+    "m": 8,
+    "why": "Amazon SQS FIFO queues."
+   }
+  ],
+  "figIdea": "Timeline of one message: sent, received (visibility clock starts), handler crashes, clock expires, message reappears, third failure moves it to the DLQ. Parallel lane for a FIFO group showing a blocked head."
+ },
+ "wc43:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "AWS re:Invent 2022 - AWS Lambda SnapStart: Fast cold starts for your Java functions (SVS320)",
+    "url": "https://www.youtube.com/watch?v=ZbnAithBNYY",
+    "m": 30,
+    "why": "Why Java cold starts are slow and how SnapStart restores state.",
+    "yt": {
+     "id": "ZbnAithBNYY",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Understanding the Lambda execution environment lifecycle, AWS Lambda Developer Guide",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html",
+    "m": 10,
+    "why": "Understanding the Lambda execution environment lifecycle."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Understanding Lambda function scaling, AWS Lambda Developer Guide",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+    "m": 10,
+    "why": "Understanding Lambda function scaling."
+   }
+  ],
+  "figIdea": "Lambda lifecycle strip: init (cold only), invoke, freeze, reuse, with a second lane showing SnapStart restoring from a snapshot instead of running init."
+ },
+ "wc43:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "AWS re:Invent 2024 - Building advanced workflows with AWS Step Functions (API402)",
+    "url": "https://www.youtube.com/watch?v=gdGgBKJiM2E",
+    "m": 51,
+    "why": "Error handling, Map state and long-running workflows.",
+    "yt": {
+     "id": "gdGgBKJiM2E",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "What is Step Functions?, AWS Step Functions Developer Guide",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+    "m": 8,
+    "why": "What is Step Functions?."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Choosing workflow type in Step Functions, AWS Step Functions Developer Guide",
+    "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+    "m": 8,
+    "why": "Standard vs Express."
+   }
+  ],
+  "figIdea": "A small review workflow as a state diagram: Validate, Choice (risk), WaitForApproval with task token, Parallel notify and persist, Catch to a Failed state, with Retry arrows annotated on Validate."
+ },
+ "wc43:4": {
+  "res": [
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Timeouts, retries and backoff with jitter, Amazon Builders' Library",
+    "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "m": 20,
+    "why": "Timeouts, retries and backoff with jitter."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Avoiding insurmountable queue backlogs, Amazon Builders' Library",
+    "url": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/",
+    "m": 20,
+    "why": "Avoiding insurmountable queue backlogs."
+   }
+  ],
+  "figIdea": "Two plots over time: a retry storm with synchronised exponential backoff showing spikes, and the same clients with full jitter showing a flat load; below, a queue depth line that does not recover after the fault clears."
+ },
+ "wc44:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "AWS re:Invent 2020: Working backwards, Amazon's approach to innovation",
+    "url": "https://www.youtube.com/watch?v=aFdpBqmDpzM",
+    "m": 18,
+    "why": "The press release first, from people who run the process.",
+    "yt": {
+     "id": "aFdpBqmDpzM",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Bill Carr on Amazon's ways of working (skim for the six-pager and PR/FAQ)",
+    "url": "https://www.youtube.com/watch?v=S9WHQa_AJQo",
+    "m": 94,
+    "why": "Skim for the six-pager and the PR/FAQ; skip the rest unless time allows.",
+    "yt": {
+     "id": "S9WHQa_AJQo",
+     "ch": "Lenny's Podcast"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Working Backwards: the PR/FAQ process",
+    "url": "https://www.workingbackwards.com/concepts/working-backwards-pr-faq-process/",
+    "m": 10,
+    "why": "The external and internal FAQ split, from the book's authors."
+   }
+  ],
+  "figIdea": "A reversed timeline: press release and FAQ on the left, then design doc, code and launch on the right, with arrows labelled 'what must be true' flowing back from launch to the first doc."
+ },
+ "wc44:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Amazon Builders' Library: Operational Excellence at Amazon",
+    "url": "https://www.youtube.com/watch?v=7MrD4VSLC_w",
+    "m": 53,
+    "why": "How ownership, on-call and COEs run day to day.",
+    "yt": {
+     "id": "7MrD4VSLC_w",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "What is a 2 Pizza Team?",
+    "url": "https://www.youtube.com/watch?v=f27QQuzLoWY",
+    "m": 3,
+    "why": "Three minutes on team size and ownership.",
+    "yt": {
+     "id": "f27QQuzLoWY",
+     "ch": "Amazon Web Services"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Why you should develop a correction of error (COE)",
+    "url": "https://aws.amazon.com/blogs/mt/why-you-should-develop-a-correction-of-error-coe/",
+    "m": 8,
+    "why": "The blameless COE shape: timeline, five whys, action items."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Operational Readiness Reviews (ORR)",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html",
+    "m": 10,
+    "why": "How COE lessons become checklist questions for other teams."
+   }
+  ],
+  "figIdea": "A loop: incident, COE (timeline, five whys, action items), fix, ORR checklist question, other teams' readiness, fewer incidents."
+ },
+ "wc44:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Large-scale software deployments: inside Amazon S3's release pipeline (STG352)",
+    "url": "https://www.youtube.com/watch?v=ve7vWTrfe40",
+    "m": 56,
+    "why": "A real pipeline with waves, bake time and rollback.",
+    "yt": {
+     "id": "ve7vWTrfe40",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "The Amazon Builders' Library: 25 years of operational excellence (DOP301)",
+    "url": "https://www.youtube.com/watch?v=DSRhgBd_gtw",
+    "m": 55,
+    "why": "The wider set of practices around deployment.",
+    "yt": {
+     "id": "DSRhgBd_gtw",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Automating safe, hands-off deployments",
+    "url": "https://aws.amazon.com/builders-library/automating-safe-hands-off-deployments/",
+    "m": 25,
+    "why": "The primary source for stages, one-box, bake time and rollback."
+   }
+  ],
+  "figIdea": "A horizontal pipeline: alpha, beta, gamma, then production waves (low-traffic Region, high-traffic Region, many Regions), each with a one-box slot and a bake clock, and a red alarm line looping back to 'rollback to previous package'."
+ },
+ "wc44:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Architecting scalable and secure agentic AI with Bedrock AgentCore (AIM431)",
+    "url": "https://www.youtube.com/watch?v=wqmeZOT6mmc",
+    "m": 49,
+    "why": "The services in one design, from AWS.",
+    "yt": {
+     "id": "wqmeZOT6mmc",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Amazon Bedrock AgentCore deep dive series: Runtime",
+    "url": "https://www.youtube.com/watch?v=wizEw5a4gvM",
+    "m": 60,
+    "why": "Session isolation and hosting in depth.",
+    "yt": {
+     "id": "wizEw5a4gvM",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "What is Amazon Bedrock AgentCore?",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+    "m": 10,
+    "why": "The current service list; it changes fast, so read it that week."
+   }
+  ],
+  "figIdea": "A layered diagram: your agent code in the middle (Python, Strands or LangGraph), Runtime wrapping it, Memory and Identity on one side, Gateway on the other leading to Java services and Lambda tools, Observability underneath, Policy on the Gateway arrow."
+ },
+ "wc44:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Cedar: a new language for expressive, fast, safe and analyzable authorization (OOPSLA24)",
+    "url": "https://www.youtube.com/watch?v=edQLkE5U04c",
+    "m": 20,
+    "why": "Why default deny and forbid-wins, from the authors.",
+    "yt": {
+     "id": "edQLkE5U04c",
+     "ch": "ACM SIGPLAN"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Amazon Bedrock Guardrails",
+    "url": "https://www.youtube.com/watch?v=gp6bGpid62E",
+    "m": 61,
+    "why": "What the filters cover and how they are tuned.",
+    "yt": {
+     "id": "gp6bGpid62E",
+     "ch": "AWS Events"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Policy in Amazon Bedrock AgentCore",
+    "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+    "m": 10,
+    "why": "How a policy engine gates each tool call at the Gateway."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Basic Cedar syntax",
+    "url": "https://docs.cedarpolicy.com/policies/syntax-policy.html",
+    "m": 10,
+    "why": "Permit, forbid, when and unless, with examples."
+   }
+  ],
+  "figIdea": "A tool call path: user, agent (Guardrails on input and output as a soft dashed filter), Gateway with the Cedar policy engine as a solid wall (permit or deny, default deny), then the tool."
+ },
+ "w6a:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Please Learn How To Write Tests in Python... Pytest Tutorial (Tech With Tim)",
+    "url": "https://www.youtube.com/watch?v=EgpLj86ZHFQ",
+    "m": 34,
+    "why": "Watch 'Writing Your First Test & Assertion' (1:45 to 5:50) and 'More Assertions' (9:35 to 12:47). Skip fixtures, mocks and API sections today.",
+    "yt": {
+     "id": "EgpLj86ZHFQ",
+     "ch": "Tech With Tim"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "pytest: Get Started",
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "m": 8,
+    "why": "Create your first test, run several, and assert that an exception is raised."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "TrenTorch CLI command reference",
+    "url": "https://github.com/TrenTorch/TrenTorch/blob/TrenTorch-Dev/TrenTorch_CLI/docs/command-reference.md",
+    "m": 8,
+    "why": "The module and dev test commands; confirm the exact flags with tren --help."
+   }
+  ],
+  "figIdea": ""
+ },
+ "w6a:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Complete Pytorch Tensor Tutorial (Aladdin Persson)",
+    "url": "https://www.youtube.com/watch?v=x9JiIFvlUwk",
+    "m": 4,
+    "why": "12:30 to 16:26: converting between tensor types and array to tensor conversion.",
+    "yt": {
+     "id": "x9JiIFvlUwk",
+     "ch": "Aladdin Persson"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Learn NumPy data types in 8 minutes! (Bro Code)",
+    "url": "https://www.youtube.com/watch?v=fPopFeqw5sk",
+    "m": 9,
+    "why": "Whole video; look for the integer vs float types and astype.",
+    "yt": {
+     "id": "fPopFeqw5sk",
+     "ch": "Bro Code"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 2.1 Data Manipulation",
+    "url": "https://d2l.ai/chapter_preliminaries/ndarray.html",
+    "m": 12,
+    "why": "Getting Started and Conversion to Other Python Objects."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.array",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.array.html",
+    "m": 5,
+    "why": "The dtype and copy parameters, which decide ownership in the constructor."
+   }
+  ],
+  "figIdea": "A flat row of 24 bytes with three shape labels (6,), (2,3), (3,2) laid over the same buffer, and a second row showing the same six values as float64 at 48 bytes."
+ },
+ "w6a:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Boolean Mask Indexing in Python NumPy, NumPy Tutorial Part 09 (Koolac)",
+    "url": "https://www.youtube.com/watch?v=j8IRF605mLw",
+    "m": 6,
+    "why": "Whole video; it is the mechanism inside masked_fill.",
+    "yt": {
+     "id": "j8IRF605mLw",
+     "ch": "Koolac"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.broadcast_to",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.broadcast_to.html",
+    "m": 4,
+    "why": "A read-only view and the shape argument: the fix for the (1, T) mask."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "NumPy: Indexing on ndarrays",
+    "url": "https://numpy.org/doc/stable/user/basics.indexing.html",
+    "m": 8,
+    "why": "The Boolean array indexing section."
+   }
+  ],
+  "figIdea": "A (3,3) score matrix with the upper triangle shaded and labelled -inf, next to a (1,3) mask that must be stretched to (3,3) before it can index."
+ },
+ "w6a:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Matrix multiplication from scratch in Python, no NumPy (Vizuara)",
+    "url": "https://www.youtube.com/watch?v=fgd3riFFBVQ",
+    "m": 32,
+    "why": "Whole video, or only the part where the triple loop is written; the loop version is the point. No chapter list was confirmed, so no start time.",
+    "yt": {
+     "id": "fgd3riFFBVQ",
+     "ch": "Vizuara"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.matmul",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html",
+    "m": 8,
+    "why": "Notes on the 1-D and N-D cases, and the Raises list."
+   }
+  ],
+  "figIdea": "Three boxes (M,K), (K,N), (M,N) with the shared K highlighted and crossed out, and one output cell connected to its row and column."
+ },
+ "w6a:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Flatten, Reshape, and Squeeze Explained (deeplizard)",
+    "url": "https://www.youtube.com/watch?v=fCVuiW9AFzY",
+    "m": 11,
+    "why": "Whole video.",
+    "yt": {
+     "id": "fCVuiW9AFzY",
+     "ch": "deeplizard"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Complete Pytorch Tensor Tutorial, reshaping chapter (Aladdin Persson)",
+    "url": "https://www.youtube.com/watch?v=x9JiIFvlUwk",
+    "m": 11,
+    "why": "From 45:05, the Tensor Reshaping Dimensions chapter, to 54:45.",
+    "yt": {
+     "id": "x9JiIFvlUwk",
+     "ch": "Aladdin Persson"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "NumPy: The N-dimensional array (ndarray)",
+    "url": "https://numpy.org/doc/stable/reference/arrays.ndarray.html",
+    "m": 8,
+    "why": "The internal memory layout section: strides and contiguity."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch: Tensor Views",
+    "url": "https://docs.pytorch.org/docs/stable/tensor_view.html",
+    "m": 8,
+    "why": "Which ops return views, and the contiguity note."
+   }
+  ],
+  "figIdea": "A 2x3 grid and its flat buffer 0..5 with arrows for row-major reading, beside the transposed reading order 0,3,1,4,2,5."
+ },
+ "w6a:5": {
+  "res": [
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.sum",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.sum.html",
+    "m": 5,
+    "why": "The axis and keepdims parameters, and the Examples."
+   }
+  ],
+  "figIdea": ""
+ },
+ "w6b:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "3Blue1Brown, Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=XkY2DOUCWMU",
+    "m": 11,
+    "why": "Matrix product as composition, the picture behind the shape rule.",
+    "yt": {
+     "id": "XkY2DOUCWMU",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "3Blue1Brown, Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+    "url": "https://www.youtube.com/watch?v=kYB8IZa5AuE",
+    "m": 11,
+    "why": "Linear transformations first, if composition feels arbitrary.",
+    "yt": {
+     "id": "kYB8IZa5AuE",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 2.3 Linear Algebra",
+    "url": "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "m": 10,
+    "why": "Matrix-matrix products worked in code."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.matmul",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.matmul.html",
+    "m": 5,
+    "why": "The case list for 1D, 2D and batched matmul."
+   }
+  ],
+  "figIdea": "A grid with row i of A and column j of B highlighted and the single cell (i,j) of the output lit, shapes written on the edges."
+ },
+ "w6b:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Bro Code, Learn NumPy broadcasting in 6 minutes!",
+    "url": "https://www.youtube.com/watch?v=P67wiuTx7l0",
+    "m": 7,
+    "why": "A short, direct tour of the right-align rule with runnable cases.",
+    "yt": {
+     "id": "P67wiuTx7l0",
+     "ch": "Bro Code"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "mCoding, Numpy Array Broadcasting In Python Explained",
+    "url": "https://www.youtube.com/watch?v=oG1t3qlzq14",
+    "m": 14,
+    "why": "A second pass with the stride view and the pitfalls.",
+    "yt": {
+     "id": "oG1t3qlzq14",
+     "ch": "mCoding"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "NumPy: Broadcasting",
+    "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+    "m": 10,
+    "why": "The general rules and the worked examples."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch: Broadcasting semantics",
+    "url": "https://docs.pytorch.org/docs/stable/notes/broadcasting.html",
+    "m": 5,
+    "why": "In-place semantics and why they fail."
+   }
+  ],
+  "figIdea": "Two small grids with the size-1 axis drawn as a faded repeated column/row stretching to match; right-aligned shape labels above."
+ },
+ "w6b:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "3Blue1Brown, But what is a neural network? | Deep learning chapter 1",
+    "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+    "m": 19,
+    "why": "What a layer of neurons computes, drawn as a matrix and a bias.",
+    "yt": {
+     "id": "aircAruvnKk",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Sebastian Raschka, L4.3 Vectors, Matrices, and Broadcasting",
+    "url": "https://www.youtube.com/watch?v=4Ehb_is-MFU",
+    "m": 17,
+    "why": "The same shapes written as code with broadcasting.",
+    "yt": {
+     "id": "4Ehb_is-MFU",
+     "ch": "Sebastian Raschka"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.Linear",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html",
+    "m": 5,
+    "why": "Weight and bias shapes as PyTorch stores them."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n: Linear classification",
+    "url": "https://cs231n.github.io/linear-classify/",
+    "m": 10,
+    "why": "The bias trick and what a linear score means."
+   }
+  ],
+  "figIdea": "A matrix diagram: X, W, b stacked with shapes, an arrow showing b copied down the rows, and the (n,d_out) result."
+ },
+ "w6b:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest with Josh Starmer, The Essential Main Ideas of Neural Networks",
+    "url": "https://www.youtube.com/watch?v=CqOfi41LfDw",
+    "m": 19,
+    "why": "What the activation does to the layer output, which is why depth needs it.",
+    "yt": {
+     "id": "CqOfi41LfDw",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.1 Multilayer Perceptrons",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+    "m": 12,
+    "why": "From linear to nonlinear hidden layers, with the collapse argument."
+   }
+  ],
+  "figIdea": "Two matrices W1 and W2 merging into one W with a faded hidden-layer width, next to the same pair with a relu box between them that blocks the merge."
+ },
+ "w6b:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Andrej Karpathy, The spelled-out intro to language modeling: building makemore",
+    "url": "https://www.youtube.com/watch?v=PaCmpygFfXo",
+    "m": 15,
+    "why": "The count matrix normalised row-wise, and the keepdim bug shown live.",
+    "yt": {
+     "id": "PaCmpygFfXo",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.sum",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.sum.html",
+    "m": 5,
+    "why": "The dim and keepdim arguments."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 2.3 Linear Algebra",
+    "url": "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+    "m": 8,
+    "why": "Reduction versus non-reduction sum."
+   }
+  ],
+  "figIdea": "A 3x3 count matrix with row sums on the right; one arrow showing the correct column of sums dividing rows, one showing the (3,) vector wrongly dividing columns."
+ },
+ "w6c:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Machine Learning with PyTorch, torch.nn.Embedding - How embedding weights are updated in Backpropagation",
+    "url": "https://www.youtube.com/watch?v=nqwr08Eu2E4",
+    "m": 18,
+    "why": "Whole video; shows only picked rows get a gradient",
+    "yt": {
+     "id": "nqwr08Eu2E4",
+     "ch": "Machine Learning with PyTorch"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "StatQuest with Josh Starmer, Word Embedding and Word2Vec, Clearly Explained!!!",
+    "url": "https://www.youtube.com/watch?v=viZrOnJclY0",
+    "m": 17,
+    "why": "Whole video",
+    "yt": {
+     "id": "viZrOnJclY0",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Jay Alammar, The Illustrated Word2vec",
+    "url": "https://jalammar.github.io/illustrated-word2vec/",
+    "m": 15,
+    "why": "Language model training and negative sampling: the randomly initialised matrices"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 15.1 Word Embedding (word2vec), the skip-gram model",
+    "url": "https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html",
+    "m": 15,
+    "why": "Training: the loss and its gradient with respect to the centre vector"
+   }
+  ],
+  "figs": [
+   "embed"
+  ],
+  "figIdea": "Existing 'embed' figure: scattered random points on the left, clusters on the right, one row and its gradient arrow between them."
+ },
+ "w6c:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Learn With Jay, Why the name Query, Key and Value? Self-Attention in Transformers | Part 4",
+    "url": "https://www.youtube.com/watch?v=viCl2T7vx64",
+    "m": 5,
+    "why": "Whole video",
+    "yt": {
+     "id": "viCl2T7vx64",
+     "ch": "Learn With Jay"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "3Blue1Brown, Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+    "m": 27,
+    "why": "Start to the end of the value-matrix part; skip multi-head at the end",
+    "yt": {
+     "id": "eMlx5fFNoYc",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 11.1 Queries, Keys, and Values",
+    "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/queries-keys-values.html",
+    "m": 10,
+    "why": "Queries, Keys and Values: database lookup relaxed into a weighted sum"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Jay Alammar, The Illustrated Transformer",
+    "url": "https://jalammar.github.io/illustrated-transformer/",
+    "m": 15,
+    "why": "Self-Attention in Detail: create q, k, v, score, softmax, sum the values"
+   }
+  ],
+  "figs": [
+   "qkvAttention"
+  ],
+  "figIdea": "Existing 'qkvAttention' figure: one query scored against every key, softmax bars, then the values summed by those weights."
+ },
+ "w6c:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Learn With Jay, Why Scaling by the Square Root of Dimensions Matters in Attention | Transformers in Deep Learning",
+    "url": "https://www.youtube.com/watch?v=5S_o0bDJdZA",
+    "m": 21,
+    "why": "Whole video; the variance argument",
+    "yt": {
+     "id": "5S_o0bDJdZA",
+     "ch": "Learn With Jay"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "3Blue1Brown, Attention in transformers, step-by-step | Deep Learning Chapter 6",
+    "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+    "m": 27,
+    "why": "The scores-and-softmax part where scores are divided before softmax",
+    "yt": {
+     "id": "eMlx5fFNoYc",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 11.3 Attention Scoring Functions",
+    "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html",
+    "m": 5,
+    "why": "Dot Product Attention: variance d, rescale by 1/sqrt(d)"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Vaswani et al., 2017, Attention Is All You Need",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "m": 5,
+    "why": "3.2.1 Scaled Dot-Product Attention and its footnote on the variance"
+   }
+  ],
+  "figs": [
+   "attention"
+  ],
+  "figIdea": "Existing 'attention' figure plus two softmax bar charts for the same query at d_k = 64: raw (one bar at 1.0) and scaled (spread)."
+ },
+ "w6d:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Decomplexify, Database Keys Made Easy - Primary, Foreign, Candidate, Surrogate, & Many More",
+    "url": "https://www.youtube.com/watch?v=8wUUMOKAK-c",
+    "m": 24,
+    "why": "Whole video; stop before alternate keys if short on time",
+    "yt": {
+     "id": "8wUUMOKAK-c",
+     "ch": "Decomplexify"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs: 5.5 Constraints",
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "m": 12,
+    "why": "Unique Constraints and Primary Keys"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "DDIA, 2e: ch. 3 Data Models and Query Languages -> Relational Model",
+    "url": "https://dataintensive.net/",
+    "m": 15,
+    "why": "Relational Model"
+   }
+  ],
+  "figIdea": "A users table drawn as a grid with the id column shaded as the key and a dict arrow from id to row."
+ },
+ "w6d:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "CockroachDB, What is a Foreign Key Constraint? Understanding Primary & Foreign Keys",
+    "url": "https://www.youtube.com/watch?v=5kiMg7GXAsY",
+    "m": 4,
+    "why": "A foreign key is how a row names another row, and it is the edge your slice cascade walks.",
+    "yt": {
+     "id": "5kiMg7GXAsY",
+     "ch": "CockroachDB"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Eddie Woo, Primary & Foreign Keys",
+    "url": "https://www.youtube.com/watch?v=B5r8CcTUs5Y",
+    "m": 9,
+    "why": "A foreign key is how a row names another row, and it is the edge your slice cascade walks.",
+    "yt": {
+     "id": "B5r8CcTUs5Y",
+     "ch": "Eddie Woo"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs: 3.3 Foreign Keys",
+    "url": "https://www.postgresql.org/docs/current/tutorial-fk.html",
+    "m": 3,
+    "why": "Whole page"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLite Foreign Key Support",
+    "url": "https://www.sqlite.org/foreignkeys.html",
+    "m": 12,
+    "why": "1. Introduction to Foreign Key Constraints; 2. Enabling Foreign Key Support"
+   }
+  ],
+  "figIdea": "Two tables with an arrow from channels.ws_id to workspaces.id, a second dashed arrow pointing at a missing row."
+ },
+ "w6d:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Database Star, How to Correctly Define Many-To-Many Relationships in Database Design",
+    "url": "https://www.youtube.com/watch?v=1eUn6lsZ7c4",
+    "m": 8,
+    "why": "channel_members is exactly this: the table that turns two one-to-many links into a many-to-many.",
+    "yt": {
+     "id": "1eUn6lsZ7c4",
+     "ch": "Database Star"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "LinkedIn Learning, SQL Server Tutorial - One-to-many and many-to-many table relationships",
+    "url": "https://www.youtube.com/watch?v=4q-keGvUnag",
+    "m": 10,
+    "why": "channel_members is exactly this: the table that turns two one-to-many links into a many-to-many.",
+    "yt": {
+     "id": "4q-keGvUnag",
+     "ch": "LinkedIn Learning"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "DDIA, 2e: ch. 3 Data Models and Query Languages -> Many-to-One and Many-to-Many Relationships",
+    "url": "https://dataintensive.net/",
+    "m": 15,
+    "why": "Many-to-One and Many-to-Many Relationships"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs: 5.5 Constraints",
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "m": 8,
+    "why": "Primary Keys (composite) and Foreign Keys (many-to-many example with products, orders, order_items)"
+   }
+  ],
+  "figIdea": "Users and channels as two boxes with the join table between them, two arrows pointing from the join table to each parent."
+ },
+ "w6d:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Decomplexify, Learn Database Normalization - 1NF, 2NF, 3NF, 4NF, 5NF",
+    "url": "https://www.youtube.com/watch?v=GFQaEYEc8_8",
+    "m": 29,
+    "why": "Through 3NF; 4NF and 5NF are optional",
+    "yt": {
+     "id": "GFQaEYEc8_8",
+     "ch": "Decomplexify"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Learn Learn Scratch Tutorials, 1st, 2nd and 3rd Normal Form (Database Normalisation)",
+    "url": "https://www.youtube.com/watch?v=J-drts33N8g",
+    "m": 12,
+    "why": "Tells you why the export has six tables instead of one giant messages table, and what breaks when a fact is stored twice.",
+    "yt": {
+     "id": "J-drts33N8g",
+     "ch": "Learn Learn Scratch Tutorials"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "DDIA, 2e: ch. 3 Data Models and Query Languages -> Normalization, Denormalization, and Joins",
+    "url": "https://dataintensive.net/",
+    "m": 12,
+    "why": "Normalization, Denormalization, and Joins"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Database normalization",
+    "url": "https://en.wikipedia.org/wiki/Database_normalization",
+    "m": 10,
+    "why": "Objectives; Normal forms (1NF to 3NF)"
+   }
+  ],
+  "figIdea": "Before and after: one wide messages table with repeated names vs messages with user_id arrow to users."
+ },
+ "w6e:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Temporal in 7 Minutes: the TL;DR Intro",
+    "url": "https://www.youtube.com/watch?v=2HjnQlnA5eY",
+    "m": 8,
+    "why": "Workflow, activity, worker and event history in one pass: the same levels you name here.",
+    "yt": {
+     "id": "2HjnQlnA5eY",
+     "ch": "Temporal"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Cadence Meetup: Introduction to Cadence",
+    "url": "https://www.youtube.com/watch?v=-BuIkhlc-RM",
+    "m": 24,
+    "why": "The workflow and activity model the Uber team built first.",
+    "yt": {
+     "id": "-BuIkhlc-RM",
+     "ch": "Uber Engineering"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal: Workflow Id and Run Id",
+    "url": "https://docs.temporal.io/workflow-execution/workflowid-runid",
+    "m": 8,
+    "why": "The business key versus the per-execution id, and what reuse does."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal: Activity Execution",
+    "url": "https://docs.temporal.io/activity-execution",
+    "m": 10,
+    "why": "Where the retry attempt count lives, which is the attempt level."
+   }
+  ],
+  "figIdea": "Four nested boxes (definition, run, job, attempt) with the id on each and a one-to-many arrow between neighbours."
+ },
+ "w6e:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "WilliamFiset: Topological Sort and Kahn's Algorithm",
+    "url": "https://www.youtube.com/watch?v=cIBFEhD77b4",
+    "m": 14,
+    "why": "In-degree array, queue and cycle detection, which the engine runs one completion at a time.",
+    "yt": {
+     "id": "cIBFEhD77b4",
+     "ch": "WilliamFiset"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Jordan has no life: Distributed Job Scheduler design",
+    "url": "https://www.youtube.com/watch?v=pzDwYHRzEnk",
+    "m": 31,
+    "why": "The task state and dependency discussion; skip the intro.",
+    "yt": {
+     "id": "pzDwYHRzEnk",
+     "ch": "Jordan has no life"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Wikipedia: Topological sorting",
+    "url": "https://en.wikipedia.org/wiki/Topological_sorting",
+    "m": 8,
+    "why": "The Kahn's algorithm section, for the cycle check and the O(V+E) cost."
+   }
+  ],
+  "figIdea": "A 5-node diamond DAG with pending_deps written on each node, shown before and after the left branch completes."
+ },
+ "w6e:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Confluent: What is the Transactional Outbox Pattern?",
+    "url": "https://www.youtube.com/watch?v=5YLpjPmsPCA",
+    "m": 6,
+    "why": "The dual-write problem and the outbox fix in six minutes.",
+    "yt": {
+     "id": "5YLpjPmsPCA",
+     "ch": "Confluent"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Alex Hyett: Idempotency, what it is and how to implement it",
+    "url": "https://www.youtube.com/watch?v=XAccGbtl3Z8",
+    "m": 9,
+    "why": "The consumer side: idempotency keys that make repeats harmless.",
+    "yt": {
+     "id": "XAccGbtl3Z8",
+     "ch": "Alex Hyett"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "microservices.io: Pattern: Transactional outbox",
+    "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+    "m": 8,
+    "why": "Problem, solution and the at-least-once consequence."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Brandur: Transactionally Staged Job Drains in Postgres",
+    "url": "https://brandur.org/job-drain",
+    "m": 15,
+    "why": "A staging table drained by an enqueuer, with SKIP LOCKED."
+   }
+  ],
+  "figIdea": "One database box holding jobs and outbox with a single transaction bracket, an arrow to a relay, then to the queue and worker with the dedupe table."
+ },
+ "w7a:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Tech With Tim, pytest tutorial",
+    "url": "https://www.youtube.com/watch?v=EgpLj86ZHFQ",
+    "m": 7,
+    "why": "Parametrized tests and asserts, the shape your own tests take here.",
+    "yt": {
+     "id": "EgpLj86ZHFQ",
+     "ch": "Tech With Tim"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "TrenTorch CLI command reference",
+    "url": "https://github.com/TrenTorch/TrenTorch/blob/TrenTorch-Dev/TrenTorch_CLI/docs/command-reference.md",
+    "m": 8,
+    "why": "The tren module rows: start, test, complete, and the four test phases."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "pytest: Get Started",
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "m": 8,
+    "why": "Your first test and asserting that an exception is raised."
+   }
+  ]
+ },
+ "w7a:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "3Blue1Brown, But what is a neural network",
+    "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+    "m": 19,
+    "why": "The layer picture. Only about 2 minutes are on why a squish function matters; the article carries the collapse argument.",
+    "yt": {
+     "id": "aircAruvnKk",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.1 Multilayer Perceptrons",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+    "m": 15,
+    "why": "Hidden Layers, From Linear to Nonlinear: the collapse argument."
+   }
+  ],
+  "figIdea": "Four XOR points in the plane with a failing straight line, then the same points after a ReLU hidden layer where one line works."
+ },
+ "w7a:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, makemore part 3: activations and gradients",
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "m": 15,
+    "why": "Watch the segments at 12:59 to 27:53: saturation of tanh and what it does to gradients.",
+    "yt": {
+     "id": "P6sfmUTpUmc",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Stanford CS231n: Neural Networks Part 1",
+    "url": "https://cs231n.github.io/neural-networks-1/",
+    "m": 15,
+    "why": "Commonly used activation functions: sigmoid, tanh, ReLU, Leaky ReLU."
+   }
+  ],
+  "figIdea": "Four curves on one axis with their derivatives below, saturation zones shaded."
+ },
+ "w7a:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "mCoding, NumPy array broadcasting explained",
+    "url": "https://www.youtube.com/watch?v=oG1t3qlzq14",
+    "m": 5,
+    "why": "Why (n,k) minus (n,) aligns on the last axis, the whole keepdims point.",
+    "yt": {
+     "id": "oG1t3qlzq14",
+     "ch": "mCoding"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.sum",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.sum.html",
+    "m": 4,
+    "why": "The keepdims parameter."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.functional.softmax",
+    "url": "https://docs.pytorch.org/docs/2.5/generated/torch.nn.functional.softmax.html",
+    "m": 3,
+    "why": "The dim argument, which the reference implementation makes you choose."
+   }
+  ]
+ },
+ "w7a:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Bro Code, NumPy broadcasting in 6 minutes",
+    "url": "https://www.youtube.com/watch?v=P67wiuTx7l0",
+    "m": 7,
+    "why": "Watch for how a (n,) vector is added to a (B,n) array: that is the bias add.",
+    "yt": {
+     "id": "P67wiuTx7l0",
+     "ch": "Bro Code"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.Linear",
+    "url": "https://docs.pytorch.org/docs/2.5/generated/torch.nn.Linear.html",
+    "m": 5,
+    "why": "Shape, the weight layout (out_features, in_features) and the initialisation note."
+   }
+  ]
+ },
+ "w7a:5": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DeepLearningAI, Dropout Regularization (C2W1L06)",
+    "url": "https://www.youtube.com/watch?v=D8PJAL-MZv8",
+    "m": 10,
+    "why": "Look for the inverted dropout step.",
+    "yt": {
+     "id": "D8PJAL-MZv8",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "DeepLearningAI, Understanding Dropout (C2W1L07)",
+    "url": "https://www.youtube.com/watch?v=ARq74QuavAo",
+    "m": 8,
+    "why": "Why spreading weight across inputs works as regularisation.",
+    "yt": {
+     "id": "ARq74QuavAo",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.6 Dropout",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/dropout.html",
+    "m": 12,
+    "why": "Dropout in Practice and Implementation from Scratch."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.Dropout",
+    "url": "https://docs.pytorch.org/docs/2.5/generated/torch.nn.Dropout.html",
+    "m": 3,
+    "why": "The note on scaling by 1/(1-p) in training and identity in evaluation."
+   }
+  ],
+  "figIdea": "A row of 8 units with a train-time mask (some crossed out, survivors labelled 2x) beside the same row at eval, untouched."
+ },
+ "w7b:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The medical test paradox, and redesigning Bayes' rule (3Blue1Brown)",
+    "url": "https://www.youtube.com/watch?v=lG4VkPoG3ko",
+    "m": 22,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "lG4VkPoG3ko",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Bayes' Theorem Example: Surprising False Positives (Dr. Trefor Bazett)",
+    "url": "https://www.youtube.com/watch?v=HaYbxQC61pw",
+    "m": 13,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "HaYbxQC61pw",
+     "ch": "Dr. Trefor Bazett"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "An Intuitive (and Short) Explanation of Bayes' Theorem (BetterExplained)",
+    "url": "https://betterexplained.com/articles/an-intuitive-and-short-explanation-of-bayes-theorem/",
+    "m": 10,
+    "why": "Read: Anatomy of a Test, How Accurate Is The Test?."
+   }
+  ],
+  "read": [],
+  "sd": [],
+  "figs": [],
+  "figIdea": "Existing figure DIA.bayes (a population table with the positive column highlighted); reuse, do not redraw."
+ },
+ "w7b:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Neural Networks Part 5: ArgMax and SoftMax (StatQuest with Josh Starmer)",
+    "url": "https://www.youtube.com/watch?v=KpKog-L9veg",
+    "m": 15,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "KpKog-L9veg",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Softmax - What is the Temperature of an AI?? (MarbleScience)",
+    "url": "https://www.youtube.com/watch?v=YjVuJjmgclU",
+    "m": 9,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "YjVuJjmgclU",
+     "ch": "MarbleScience"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n: Linear classification (Stanford CS231n)",
+    "url": "https://cs231n.github.io/linear-classify/",
+    "m": 10,
+    "why": "Read: Softmax classifier, including the practical issues note on numeric stability."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 4.1 Softmax Regression (d2l.ai)",
+    "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html",
+    "m": 10,
+    "why": "Read: The Softmax."
+   }
+  ],
+  "read": [],
+  "sd": [],
+  "figs": [],
+  "figIdea": "Reuse DIA.softmaxCrossEntropy; bar chart of logits next to bars of probabilities, with a slider-like second pair showing temperature 2."
+ },
+ "w7b:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The log-sum-exp trick (NLP817 5.12) (Herman Kamper)",
+    "url": "https://www.youtube.com/watch?v=MZ2VM32h37g",
+    "m": 9,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "MZ2VM32h37g",
+     "ch": "Herman Kamper"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "The Log-Sum-Exp Trick (Gregory Gundersen)",
+    "url": "https://gregorygundersen.com/blog/2020/02/09/log-sum-exp/",
+    "m": 8,
+    "why": "Read: The log-sum-exp trick (the derivation; it does not name softmax, so connect it yourself)."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.logsumexp (PyTorch docs)",
+    "url": "https://pytorch.org/docs/stable/generated/torch.logsumexp.html",
+    "m": 3,
+    "why": "Read: the formula at the top."
+   }
+  ],
+  "read": [],
+  "sd": [],
+  "figs": [],
+  "figIdea": "Number line of exponents: naive e^{1002} off the chart, shifted exponents -2, -1, 0 comfortably inside, same ratios."
+ },
+ "w7b:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Weight Initialization in a Deep Network (C2W1L11) (DeepLearningAI)",
+    "url": "https://www.youtube.com/watch?v=s2coXdufOzE",
+    "m": 7,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "s2coXdufOzE",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Building makemore Part 3: Activations & Gradients, BatchNorm (Andrej Karpathy)",
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "m": 30,
+    "why": "Watch the first third: the saturated-tanh and initial-scale sections (about 0:12 to 0:42; confirm in the chapter list).",
+    "yt": {
+     "id": "P6sfmUTpUmc",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.4 Numerical Stability and Initialization (d2l.ai)",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html",
+    "m": 12,
+    "why": "Read: Vanishing and Exploding Gradients, Breaking the Symmetry."
+   }
+  ],
+  "read": [],
+  "sd": [],
+  "figs": [],
+  "figIdea": "Bar chart of activation std per layer for ten layers: one series exploding, one vanishing, one flat with Var(w)=1/n."
+ },
+ "w7b:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "L11.6 Xavier Glorot and Kaiming He Initialization (Sebastian Raschka)",
+    "url": "https://www.youtube.com/watch?v=ScWTYHQra5E",
+    "m": 13,
+    "why": "Watch it whole.",
+    "yt": {
+     "id": "ScWTYHQra5E",
+     "ch": "Sebastian Raschka"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.4 Numerical Stability and Initialization (d2l.ai)",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html",
+    "m": 8,
+    "why": "Read: Xavier Initialization."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "He et al., Delving Deep into Rectifiers (arXiv)",
+    "url": "https://arxiv.org/abs/1502.01852",
+    "m": 12,
+    "why": "Read: 2.2 Initialization of Filter Weights for Rectifiers (read the derivation, skip the PReLU part)."
+   }
+  ],
+  "read": [],
+  "sd": [],
+  "figs": [],
+  "figIdea": "Two lines of activation std versus depth for a ReLU stack: Xavier decaying slowly, He flat."
+ },
+ "w7c:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Speech Acoustics 4: Source-filter model",
+    "url": "https://www.youtube.com/watch?v=wUE6Q8l17qI",
+    "m": 9,
+    "why": "The whole split in one short lecture, the base for the rest of the session.",
+    "yt": {
+     "id": "wUE6Q8l17qI",
+     "ch": "Listen Lab"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "The source-filter model (Oxford Phonetics), sections 3 and 4",
+    "url": "https://www.phon.ox.ac.uk/source_filter_model",
+    "m": 5,
+    "why": "The voice source, then the transfer function, stated plainly."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Source-filter model (Wikipedia), overview",
+    "url": "https://en.wikipedia.org/wiki/Source%E2%80%93filter_model",
+    "m": 10,
+    "why": "Overview of the source and the filter, with the vocoder context."
+   }
+  ],
+  "figs": [],
+  "figIdea": "Existing 'source' figure: a harmonic comb at F0 times a smooth tract curve with formant peaks equals the output spectrum."
+ },
+ "w7c:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Speech Acoustics 5: vowel formants",
+    "url": "https://www.youtube.com/watch?v=glnUFa2fLyE",
+    "m": 11,
+    "why": "Shows how tract shape moves the formants, which separates vowels.",
+    "yt": {
+     "id": "glnUFa2fLyE",
+     "ch": "Listen Lab"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Voice Resonances (HyperPhysics)",
+    "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Music/vocres.html",
+    "m": 3,
+    "why": "The 17 to 18 cm closed-open tube and the 500, 1500, 2500 Hz formants."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "The source-filter model (Oxford Phonetics), transfer function",
+    "url": "https://www.phon.ox.ac.uk/source_filter_model",
+    "m": 5,
+    "why": "The transfer function and its resonant frequencies."
+   }
+  ],
+  "figs": [],
+  "figIdea": "A tube drawn at two lengths with the first three standing-wave patterns and the formant frequencies listed under each."
+ },
+ "w7c:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Formant, Fundamental, or Harmonic?",
+    "url": "https://www.youtube.com/watch?v=PLzhqqNaEP0",
+    "m": 11,
+    "why": "Keeps the three terms apart, which the tilt result depends on.",
+    "yt": {
+     "id": "PLzhqqNaEP0",
+     "ch": "Aze Linguistics"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Voice Acoustics: an introduction (UNSW)",
+    "url": "https://newt.phys.unsw.edu.au/jw/voice.html",
+    "m": 5,
+    "why": "Producing a sound, then resonances, frequency, pitch and hearing."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Source-filter model (Wikipedia), the source spectrum",
+    "url": "https://en.wikipedia.org/wiki/Source%E2%80%93filter_model",
+    "m": 8,
+    "why": "How the source spectrum is sampled by harmonics."
+   }
+  ],
+  "figs": [],
+  "figIdea": "Existing 'tiltSampling' figure: one envelope with harmonic dots at F0 = 90 and 250 Hz and the fitted slope lines."
+ },
+ "w7e:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Behind the Tap, Durable timers and signals in Temporal",
+    "url": "https://www.youtube.com/watch?v=cZ-Fq8QhmwA",
+    "m": 3,
+    "why": "Sleep, signal and timeout in one human approval workflow. The .NET flavour does not change the shape.",
+    "yt": {
+     "id": "cZ-Fq8QhmwA",
+     "ch": "Behind the Tap"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Temporal, human in the loop AI agents",
+    "url": "https://www.youtube.com/watch?v=VbyhBbrr8n8",
+    "m": 15,
+    "why": "The approval signal and timeout section.",
+    "yt": {
+     "id": "VbyhBbrr8n8",
+     "ch": "Temporal"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal docs, Timers and Sleeps",
+    "url": "https://docs.temporal.io/workflow-execution/timers-delays",
+    "m": 6,
+    "why": "What a durable timer is and why it survives restarts."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal docs, Sending messages (Signals, Queries, Updates)",
+    "url": "https://docs.temporal.io/sending-messages",
+    "m": 10,
+    "why": "The three ways to talk to a waiting run."
+   }
+  ],
+  "figIdea": "A state strip RUNNING, WAITING, then SUCCEEDED or TIMED_OUT, with the callback arrow and the timer arrow both pointing at the same conditional update."
+ },
+ "w7e:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Temporal, The 4 types of timeouts",
+    "url": "https://www.youtube.com/watch?v=JK7WLK3ZSu8",
+    "m": 19,
+    "why": "Heartbeat and Start-To-Close are how a dead worker is detected. Skim the rest.",
+    "yt": {
+     "id": "JK7WLK3ZSu8",
+     "ch": "Temporal"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Stripe Developers, Simplifying distributed systems with Temporal durable execution",
+    "url": "https://www.youtube.com/watch?v=0yZAqIsyskA",
+    "m": 13,
+    "why": "The replay and event history explanation.",
+    "yt": {
+     "id": "0yZAqIsyskA",
+     "ch": "Stripe Developers"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal docs, Events and Event History",
+    "url": "https://docs.temporal.io/workflow-execution/event",
+    "m": 10,
+    "why": "Event history as the source of truth, and what a replay does."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal docs, Detecting Activity failures",
+    "url": "https://docs.temporal.io/encyclopedia/detecting-activity-failures",
+    "m": 12,
+    "why": "Heartbeat timeout and activity retries in detail."
+   }
+  ],
+  "figIdea": "A timeline of one worker claiming, heartbeating, dying, the lease expiring, and a second worker resuming from the last recorded event."
+ },
+ "w7e:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Uber, Cadence: the only workflow platform you'll ever need",
+    "url": "https://www.youtube.com/watch?v=llmsBGKOuWI",
+    "m": 36,
+    "why": "The architecture half: history service, matching and sharding. Watch the second half.",
+    "yt": {
+     "id": "llmsBGKOuWI",
+     "ch": "Uber Engineering"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "InterviewWithBunny, Design a distributed job scheduler",
+    "url": "https://www.youtube.com/watch?v=hLvB2haod5w",
+    "m": 70,
+    "why": "The scaling and partitioning part. Long, so skim.",
+    "yt": {
+     "id": "hLvB2haod5w",
+     "ch": "InterviewWithBunny"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal blog, Workflow Engine Design Principles",
+    "url": "https://temporal.io/blog/workflow-engine-principles",
+    "m": 25,
+    "why": "Sharding, task queues and the transactional outbox from the people who built it."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Temporal docs, Temporal Server",
+    "url": "https://docs.temporal.io/temporal-service/temporal-server",
+    "m": 10,
+    "why": "History service and history shards."
+   }
+  ],
+  "figIdea": "Runs hashed to shards, each shard with its own jobs, outbox and timer tables, and workers polling per-type task queues."
+ },
+ "w8a:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "getting started with pytest (beginner - intermediate) anthony explains #518",
+    "url": "https://www.youtube.com/watch?v=mzlH8lp4ISA",
+    "m": 14,
+    "why": "Shows how pytest finds tests and how to read an assertion diff, which is the red step of the loop.",
+    "yt": {
+     "id": "mzlH8lp4ISA",
+     "ch": "anthonywritescode"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "How to invoke pytest (pytest docs)",
+    "url": "https://docs.pytest.org/en/stable/how-to/usage.html",
+    "m": 8,
+    "why": "Lists the flags you use: -x, -k and -v."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "TrenTorch README (GitHub)",
+    "url": "https://github.com/TrenTorch/TrenTorch",
+    "m": 5,
+    "why": "Shows the CLI flow from stub to exported module."
+   }
+  ],
+  "figs": [],
+  "figIdea": "A loop: stub, pytest red, implement, pytest green, export to data/trentorch/core/losses.py, then the next module imports it."
+ },
+ "w8a:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The log-sum-exp trick (NLP817 5.12)",
+    "url": "https://www.youtube.com/watch?v=MZ2VM32h37g",
+    "m": 9,
+    "why": "Derives the shift by the max and shows why it leaves the result unchanged.",
+    "yt": {
+     "id": "MZ2VM32h37g",
+     "ch": "Herman Kamper"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 3.3 Softmax Regression Implementation (d2l.ai)",
+    "url": "https://d2l.ai/chapter_linear-classification/softmax-regression-scratch.html",
+    "m": 8,
+    "why": "Shows the shifted loss computed from raw logits."
+   }
+  ],
+  "figs": [],
+  "figIdea": "A number line of logits with the max subtracted, showing every exponent <= 0 and the one surviving term equal to 1."
+ },
+ "w8a:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Neural Networks from Scratch - P.7 Calculating Loss with Categorical Cross-Entropy",
+    "url": "https://www.youtube.com/watch?v=dEXPMQXoiLc",
+    "m": 17,
+    "why": "Picks each row's target-class probability, the step you rebuild from log-probabilities.",
+    "yt": {
+     "id": "dEXPMQXoiLc",
+     "ch": "sentdex"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.CrossEntropyLoss (PyTorch docs)",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+    "m": 6,
+    "why": "Fixes the target shapes and the mean reduction you must match."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.MSELoss (PyTorch docs)",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html",
+    "m": 2,
+    "why": "Confirms the mean runs over every element."
+   }
+  ],
+  "figs": [],
+  "figIdea": ""
+ },
+ "w8a:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "How to deal with Imbalanced Datasets in PyTorch - Weighted Random Sampler Tutorial",
+    "url": "https://www.youtube.com/watch?v=4JFVhJyTZ44",
+    "m": 16,
+    "why": "Shows the class-weights method for a rare positive class, the idea behind pos_weight.",
+    "yt": {
+     "id": "4JFVhJyTZ44",
+     "ch": "Aladdin Persson"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.nn.BCEWithLogitsLoss (PyTorch docs)",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html",
+    "m": 6,
+    "why": "Has the pos_weight example and the log-sum-exp remark."
+   }
+  ],
+  "figs": [],
+  "figIdea": "Two bars of total loss contribution (positives vs negatives) at 5% prevalence, before and after pos_weight = 19."
+ },
+ "w8a:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "PyTorch Tutorial 09 - Dataset and DataLoader - Batch Training",
+    "url": "https://www.youtube.com/watch?v=PXOzkkB5eH0",
+    "m": 16,
+    "why": "Walks the Dataset and DataLoader pair you rebuild with NumPy.",
+    "yt": {
+     "id": "PXOzkkB5eH0",
+     "ch": "Patrick Loeber"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch Tutorial: Datasets and DataLoaders (pytorch.org)",
+    "url": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+    "m": 12,
+    "why": "Shows a custom Dataset and the DataLoader loop."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.stack (NumPy docs)",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.stack.html",
+    "m": 3,
+    "why": "Shows the axis argument that makes the batch dimension."
+   }
+  ],
+  "figs": [],
+  "figIdea": "A row of 10 sample slots, a permuted index list, then the three batches of 4, 4, 2 stacked."
+ },
+ "w8a:5": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Pytorch Data Augmentation using Torchvision",
+    "url": "https://www.youtube.com/watch?v=Zvd276j9sZ8",
+    "m": 10,
+    "why": "Shows flips and crops applied per sample at read time.",
+    "yt": {
+     "id": "Zvd276j9sZ8",
+     "ch": "Aladdin Persson"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torchvision: Transforming and augmenting images (pytorch.org)",
+    "url": "https://docs.pytorch.org/vision/stable/transforms.html",
+    "m": 8,
+    "why": "Shows the transform families and where RandomCrop sits."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.pad (NumPy docs)",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.pad.html",
+    "m": 4,
+    "why": "Shows pad_width per axis, so only H and W are padded."
+   }
+  ],
+  "figs": [],
+  "figIdea": "A 32x32 image inside its 40x40 padded frame with three example crop windows."
+ },
+ "w8b:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest, The SoftMax Derivative, Step-by-Step",
+    "url": "https://www.youtube.com/watch?v=M59JElEPgIg",
+    "m": 8,
+    "why": "Walks the derivative of softmax slowly, including the off-diagonal terms.",
+    "yt": {
+     "id": "M59JElEPgIg",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Eli Bendersky, The Softmax function and its derivative",
+    "url": "https://eli.thegreenplace.net/2016/the-softmax-function-and-its-derivative/",
+    "m": 12,
+    "why": "The Jacobian derivation in full; skip the intro."
+   }
+  ],
+  "figIdea": "A 3x3 heat map of J = diag(p) - p p^T for p = [0.7, 0.2, 0.1], diagonal positive, off-diagonal negative, row sums annotated as 0."
+ },
+ "w8b:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Patrick Loeber, PyTorch Tutorial 11, Softmax and Cross Entropy",
+    "url": "https://www.youtube.com/watch?v=7q7E91pHoW4",
+    "m": 19,
+    "why": "The loss section, and the note that F.cross_entropy takes raw logits.",
+    "yt": {
+     "id": "7q7E91pHoW4",
+     "ch": "Patrick Loeber"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "StatQuest, Neural Networks Part 6, Cross Entropy",
+    "url": "https://www.youtube.com/watch?v=6ArSys5qHAU",
+    "m": 10,
+    "why": "Why the gradient keeps moving where squared error stalls.",
+    "yt": {
+     "id": "6ArSys5qHAU",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 4.1 Softmax Regression",
+    "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html",
+    "m": 12,
+    "why": "The log-likelihood section shows the derivative as softmax minus label."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.nn.functional.cross_entropy",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cross_entropy.html",
+    "m": 4,
+    "why": "Confirms the input is unnormalised logits, the fused form you build in module 04."
+   }
+  ],
+  "figs": [
+   "softmaxCrossEntropy"
+  ],
+  "figIdea": "Reuse softmaxCrossEntropy and add an arrow on each logit bar showing p_j - y_j, pushing the true class up and the others down."
+ },
+ "w8b:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest, Neural Networks Part 6, Cross Entropy",
+    "url": "https://www.youtube.com/watch?v=6ArSys5qHAU",
+    "m": 10,
+    "why": "Shows the cross-entropy gradient staying large where squared error flattens.",
+    "yt": {
+     "id": "6ArSys5qHAU",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Karpathy, makemore Part 3, activations and gradients",
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "m": 15,
+    "why": "Saturated tanh and the initial loss, the same flat-gradient failure in practice.",
+    "yt": {
+     "id": "P6sfmUTpUmc",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Nielsen, Neural Networks and Deep Learning, ch. 3",
+    "url": "http://neuralnetworksanddeeplearning.com/chap3.html",
+    "m": 15,
+    "why": "The cross-entropy section: learning slowdown and the derivation of delta = a - y."
+   }
+  ],
+  "figIdea": "Two curves versus z for target y = 1: gradient size of MSE (a hump that dies on the left) and of CE (flat at about 1 on the left)."
+ },
+ "w8b:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest, Maximum Likelihood, clearly explained",
+    "url": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+    "m": 7,
+    "why": "Likelihood as a product, the idea behind summing log probabilities.",
+    "yt": {
+     "id": "XepXtl9YKwc",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 4.1 Softmax Regression",
+    "url": "https://d2l.ai/chapter_linear-classification/softmax-regression.html",
+    "m": 10,
+    "why": "Log-likelihood and the information-theory section."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Linear classification",
+    "url": "https://cs231n.github.io/linear-classify/",
+    "m": 8,
+    "why": "The information theory and probabilistic views of the softmax classifier."
+   }
+  ],
+  "figIdea": "Plot of -log p versus p on (0, 1] with the gradient 1 - p drawn under it and a marked point at p = 0.01."
+ },
+ "w8c:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DeepLearningAI, Vanishing/Exploding Gradients (C2W1L10)",
+    "url": "https://www.youtube.com/watch?v=qhXZsFVxGKo",
+    "m": 7,
+    "why": "Shows the product of per-layer factors in a deep net and why it shrinks or grows exponentially.",
+    "yt": {
+     "id": "qhXZsFVxGKo",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "deeplizard, Vanishing and exploding gradient explained",
+    "url": "https://www.youtube.com/watch?v=qO_NLVjD6zE",
+    "m": 8,
+    "why": "A second telling of the same product, with the backprop picture.",
+    "yt": {
+     "id": "qO_NLVjD6zE",
+     "ch": "deeplizard"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, Numerical Stability and Initialization (4.4.1, A Product over Layers)",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html",
+    "m": 10,
+    "why": "The same matrix product written out, with the sigmoid derivative plot."
+   }
+  ],
+  "figIdea": "A chain of L boxes, each labelled with a Jacobian J_l, with a bar under each stage showing the surviving gradient size 1, 1/4, 1/16, ... on a log scale, ending near zero at layer 0."
+ },
+ "w8c:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DataMListic, Why Residual Connections (ResNet) Work",
+    "url": "https://www.youtube.com/watch?v=Gey9CG6R6w8",
+    "m": 5,
+    "why": "Short derivation of the 1 + F' gradient and the unrolled sum.",
+    "yt": {
+     "id": "Gey9CG6R6w8",
+     "ch": "DataMListic"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Steve Brunton, Residual Networks (ResNet), skim for the skip-block derivative",
+    "url": "https://www.youtube.com/watch?v=w1UsKanMatM",
+    "m": 18,
+    "why": "Differentiates the skip block on the board.",
+    "yt": {
+     "id": "w1UsKanMatM",
+     "ch": "Steve Brunton"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "He et al., Identity Mappings in Deep Residual Networks, Section 2",
+    "url": "https://arxiv.org/abs/1603.05027",
+    "m": 10,
+    "why": "The forward unrolling and the backward equation with the 1 + term, from the source."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, Residual Networks (7.4.1 and 7.4.2)",
+    "url": "https://d2l.ai/chapter_convolutional-modern/resnet.html",
+    "m": 8,
+    "why": "Function classes and depth, then the residual block in code."
+   }
+  ],
+  "figIdea": "A column of three blocks. Each block draws the x line passing straight down on the left (labelled 1) and F on the right (labelled F'), summed at a plus node. Colour the left path to show the gradient flowing back unchanged, and show the unrolled sum x_L = x_0 + F_0 + F_1 + F_2 beside it."
+ },
+ "w8c:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Machine Learning Studio, PostLN, PreLN and ResiDual Transformers",
+    "url": "https://www.youtube.com/watch?v=RsuSOylfN2I",
+    "m": 8,
+    "why": "Draws both block layouts side by side and says where each puts the norm.",
+    "yt": {
+     "id": "RsuSOylfN2I",
+     "ch": "Machine Learning Studio"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Karpathy, Let's build GPT, find the Block class with x = x + self.sa(self.ln1(x))",
+    "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "m": 10,
+    "why": "Pre-norm in working code. Not a whole video: jump to where he writes the transformer Block.",
+    "yt": {
+     "id": "kCc8FmEb1nY",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Xiong et al., On Layer Normalization in the Transformer Architecture",
+    "url": "https://arxiv.org/abs/2002.04745",
+    "m": 10,
+    "why": "The gradient-at-initialisation result for post-norm and the per-layer gradient figure for pre-norm."
+   }
+  ],
+  "figIdea": "Two side-by-side transformer blocks. Left (post-norm): the skip line enters a plus node, then LN sits after it on the main path. Right (pre-norm): LN sits on the branch before attention or MLP, and the main path runs plus-to-plus with no LN. Mark the identity gradient path in red on both so the LN on the left visibly interrupts it."
+ },
+ "w8d:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Socratica, SQL joins explained",
+    "url": "https://www.youtube.com/watch?v=9yeOJ0ZMUYw",
+    "m": 11,
+    "why": "Inner, left and the matched pairs, drawn.",
+    "yt": {
+     "id": "9yeOJ0ZMUYw",
+     "ch": "Socratica"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Anton Putra, 6 SQL joins you must know",
+    "url": "https://www.youtube.com/watch?v=Yh4CrPHVBdE",
+    "m": 10,
+    "why": "Animated variants plus practice.",
+    "yt": {
+     "id": "Yh4CrPHVBdE",
+     "ch": "Anton Putra"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLBolt lesson 6, multi-table queries with JOINs",
+    "url": "https://sqlbolt.com/lesson/select_queries_with_joins",
+    "m": 10,
+    "why": "Interactive inner join exercises."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLBolt lesson 7, OUTER JOINs",
+    "url": "https://sqlbolt.com/lesson/select_queries_with_outer_joins",
+    "m": 10,
+    "why": "The NULL rows a left join keeps."
+   }
+  ],
+  "figIdea": "Two small tables with lines for matched pairs, one child with a dashed line to nothing, marked as the LEFT JOIN null row."
+ },
+ "w8d:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Caleb Curry, ON DELETE SET NULL and CASCADE",
+    "url": "https://www.youtube.com/watch?v=xDti3Y66Naw",
+    "m": 6,
+    "why": "Oracle syntax, same standard SQL clause.",
+    "yt": {
+     "id": "xDti3Y66Naw",
+     "ch": "Caleb Curry"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Bro Code, MySQL ON DELETE",
+    "url": "https://www.youtube.com/watch?v=vANfY96ccOY",
+    "m": 8,
+    "why": "The same idea in MySQL.",
+    "yt": {
+     "id": "vANfY96ccOY",
+     "ch": "Bro Code"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLite, Foreign Key Support, 4.3 ON DELETE and ON UPDATE actions",
+    "url": "https://www.sqlite.org/foreignkeys.html",
+    "m": 10,
+    "why": "The engine used in the build; note it is off by default."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs, 5.5 Constraints, foreign keys",
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "m": 8,
+    "why": "RESTRICT, CASCADE and SET NULL in PostgreSQL."
+   }
+  ],
+  "figIdea": "A four-level tree (workspace, channels, messages, attachments) with the deleted node red and the cascade spreading downward."
+ },
+ "w8d:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "The Magic of SQL, nested loop, hash and merge joins",
+    "url": "https://www.youtube.com/watch?v=pJWCwfv983Q",
+    "m": 16,
+    "why": "The hash join section is the reverse index idea.",
+    "yt": {
+     "id": "pJWCwfv983Q",
+     "ch": "The Magic of SQL"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Use The Index, Luke, improving join performance",
+    "url": "https://use-the-index-luke.com/sql/join",
+    "m": 8,
+    "why": "Nested loops, then hash join and sort merge."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Python docs, sqlite3 tutorial",
+    "url": "https://docs.python.org/3/library/sqlite3.html",
+    "m": 10,
+    "why": "The module the build uses."
+   }
+  ],
+  "figIdea": "A table of FK pairs on the left flipped into a parent -> [children] dict on the right, with the build pass as one arrow."
+ },
+ "w8d:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "NeetCode, Walls and Gates, multi-source BFS",
+    "url": "https://www.youtube.com/watch?v=e69C6xhiSQE",
+    "m": 12,
+    "why": "Focus on pushing every source into the queue first.",
+    "yt": {
+     "id": "e69C6xhiSQE",
+     "ch": "NeetCode"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "codestorywithMIK, multi-source BFS",
+    "url": "https://www.youtube.com/watch?v=M7Lp0Uz-2xE",
+    "m": 10,
+    "why": "The first part, the what and why.",
+    "yt": {
+     "id": "M7Lp0Uz-2xE",
+     "ch": "codestorywithMIK"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs, 7.8 WITH queries, recursive queries",
+    "url": "https://www.postgresql.org/docs/current/queries-with.html",
+    "m": 15,
+    "why": "The same traversal written in SQL."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLite, the WITH clause, recursive common table expressions",
+    "url": "https://www.sqlite.org/lang_with.html",
+    "m": 10,
+    "why": "Recursive CTEs in the engine used in the build."
+   }
+  ],
+  "figIdea": "The row graph with seeds highlighted and a BFS frontier spreading downward through children, visited rows greyed."
+ },
+ "w9a:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "m": 30,
+    "why": "Watch only the stretch where backward() is automated with a topological sort and the _backward closures; compare it with TrenTorch's pending-count version.",
+    "yt": {
+     "id": "VMj-3S1tku0",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "micrograd engine.py (Karpathy, GitHub)",
+    "url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py",
+    "m": 10,
+    "why": "The whole file: the += in every _backward, and build_topo as DFS post-order where TrenTorch counts consumers."
+   }
+  ],
+  "figIdea": "The graph for z = x*y + x with a table beside it: pending count per node before backward (x: 2, a: 1), and the order nodes are popped."
+ },
+ "w9a:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, The spelled-out intro to neural networks and backpropagation: building micrograd",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "m": 10,
+    "why": "Watch the stretch where add, mul and tanh each get a one-line backward; compare with your apply methods.",
+    "yt": {
+     "id": "VMj-3S1tku0",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "micrograd engine.py (Karpathy, GitHub)",
+    "url": "https://github.com/karpathy/micrograd/blob/master/micrograd/engine.py",
+    "m": 5,
+    "why": "__add__, __mul__ and relu: each _backward is one line to compare with your apply."
+   }
+  ],
+  "figIdea": ""
+ },
+ "w9a:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Bro Code, Learn NumPy broadcasting in 6 minutes",
+    "url": "https://www.youtube.com/watch?v=P67wiuTx7l0",
+    "m": 7,
+    "why": "The forward broadcast rule that your reducer must invert by summing.",
+    "yt": {
+     "id": "P67wiuTx7l0",
+     "ch": "Bro Code"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "numpy.matmul (NumPy docs)",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html",
+    "m": 8,
+    "why": "Notes on stacks of matrices and 1D operands: the same rules your backward must invert."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Broadcasting (NumPy docs)",
+    "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+    "m": 8,
+    "why": "The forward rule whose inverse is the sum in _reduce_broadcast_grad."
+   }
+  ],
+  "figIdea": "X (B, m, k), W (k, n), g (B, m, n) as blocks, with the per-batch dW (B, k, n) collapsing to (k, n) through a sum over the batch axis."
+ },
+ "w9a:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, Building makemore Part 4: Becoming a Backprop Ninja",
+    "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "m": 20,
+    "why": "Watch the cross-entropy backward where dlogits = softmax minus one-hot, divided by the batch size.",
+    "yt": {
+     "id": "q8SA3rM6ckI",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Linear classification: numeric stability (Stanford)",
+    "url": "https://cs231n.github.io/linear-classify/",
+    "m": 5,
+    "why": "Subtract the max before exp."
+   }
+  ],
+  "figIdea": ""
+ },
+ "w9a:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Welch Labs, Neural Networks Demystified, Part 5: Numerical Gradient Checking",
+    "url": "https://www.youtube.com/watch?v=pHMzNW8Agq4",
+    "m": 5,
+    "why": "A gradient check written in code and run against the analytic gradient.",
+    "yt": {
+     "id": "pHMzNW8Agq4",
+     "ch": "Welch Labs"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Gradcheck mechanics (PyTorch docs)",
+    "url": "https://docs.pytorch.org/docs/stable/notes/gradcheck.html",
+    "m": 10,
+    "why": "How PyTorch compares numerical and analytical Jacobians and why it wants double precision."
+   }
+  ],
+  "figIdea": ""
+ },
+ "w9a:5": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "PyTorch Foundation, The Fundamentals of Autograd",
+    "url": "https://www.youtube.com/watch?v=M0fX15_-xrY",
+    "m": 15,
+    "why": "requires_grad, grad_fn, and turning autograd off.",
+    "yt": {
+     "id": "M0fX15_-xrY",
+     "ch": "PyTorch Foundation"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Elliot Waite, PyTorch Autograd Explained",
+    "url": "https://www.youtube.com/watch?v=MswxJw-8PvE",
+    "m": 14,
+    "why": "What grad_fn and leaf tensors look like in real PyTorch, to compare with your _grad_fn.",
+    "yt": {
+     "id": "MswxJw-8PvE",
+     "ch": "Elliot Waite"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Autograd mechanics (PyTorch docs)",
+    "url": "https://docs.pytorch.org/docs/stable/notes/autograd.html",
+    "m": 15,
+    "why": "Locally disabling gradient computation, and saved tensors."
+   }
+  ],
+  "figIdea": "The same three-node graph drawn normally and with the region inside no_grad greyed out and no _grad_fn on its outputs."
+ },
+ "w9b:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "3Blue1Brown, Backpropagation, intuitively",
+    "url": "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
+    "m": 13,
+    "why": "The chain rule as gradient flowing back through a network.",
+    "yt": {
+     "id": "Ilg3gGewQ5U",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Karpathy, building micrograd (first 50 minutes)",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "m": 50,
+    "why": "Manual backprop on a graph, with fan-out accumulation.",
+    "yt": {
+     "id": "VMj-3S1tku0",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Backpropagation, Intuitions",
+    "url": "https://cs231n.github.io/optimization-2/",
+    "m": 12,
+    "why": "Compound expressions and patterns in backward flow."
+   }
+  ],
+  "figIdea": "A small computation graph with forward values in black and backward gradients in colour on each edge, a fan-out node showing two arrows summing."
+ },
+ "w9b:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "3Blue1Brown, Backpropagation calculus",
+    "url": "https://www.youtube.com/watch?v=tIeHLnjs5U8",
+    "m": 11,
+    "why": "The chain rule applied layer by layer.",
+    "yt": {
+     "id": "tIeHLnjs5U8",
+     "ch": "3Blue1Brown"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Karpathy, makemore part 4, backprop ninja",
+    "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "m": 20,
+    "why": "The linear-layer backward derived from shapes.",
+    "yt": {
+     "id": "q8SA3rM6ckI",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Backpropagation, Intuitions",
+    "url": "https://cs231n.github.io/optimization-2/",
+    "m": 10,
+    "why": "Matrix-matrix multiply gradient and the work-with-dimensions tip."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "The Matrix Calculus You Need For Deep Learning",
+    "url": "https://explained.ai/matrix-calculus/",
+    "m": 15,
+    "why": "Why X^T and W^T appear, from the Jacobian."
+   }
+  ],
+  "figIdea": "The forward matmul drawn as X, W, Y blocks with shapes; underneath the same blocks with dY entering and dX, dW leaving, each labelled with its transpose product."
+ },
+ "w9b:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, building micrograd (tanh and relu backward)",
+    "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+    "m": 25,
+    "why": "The backward closures for tanh and relu.",
+    "yt": {
+     "id": "VMj-3S1tku0",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Neural Networks Part 1",
+    "url": "https://cs231n.github.io/neural-networks-1/",
+    "m": 10,
+    "why": "Sigmoid and ReLU drawbacks."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Nielsen, Neural Networks and Deep Learning, ch. 2",
+    "url": "http://neuralnetworksanddeeplearning.com/chap2.html",
+    "m": 12,
+    "why": "The four backprop equations, BP1 and BP2."
+   }
+  ],
+  "figIdea": "Z, mask and dH matrices side by side with the elementwise product dZ, zeroed entries shaded."
+ },
+ "w9b:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest, Neural Networks Pt. 2, Backpropagation Main Ideas",
+    "url": "https://www.youtube.com/watch?v=IN2XmBhILt4",
+    "m": 18,
+    "why": "A full backward pass with numbers.",
+    "yt": {
+     "id": "IN2XmBhILt4",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Karpathy, makemore part 4 (a two-layer backward in code)",
+    "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "m": 30,
+    "why": "The same calculation as code, first third.",
+    "yt": {
+     "id": "q8SA3rM6ckI",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 5.3 Backward Propagation",
+    "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+    "m": 12,
+    "why": "The one-hidden-layer worked derivation."
+   }
+  ],
+  "figIdea": "The two-layer network drawn left to right with forward values above and backward gradients below each node, the dead unit greyed out."
+ },
+ "w9b:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, makemore part 4 (manual gradients against PyTorch)",
+    "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI",
+    "m": 20,
+    "why": "The cmp helper that checks each gradient.",
+    "yt": {
+     "id": "q8SA3rM6ckI",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "CS231n, Neural Networks Part 3, gradient checks",
+    "url": "https://cs231n.github.io/neural-networks-3/",
+    "m": 8,
+    "why": "Centred formula and relative error."
+   }
+  ],
+  "figIdea": "A parabola with the tangent and the secant through w-e and w+e, showing the centred secant is nearly parallel to the tangent."
+ },
+ "w9c:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "AI Coffee Break, Positional embeddings in transformers explained",
+    "url": "https://www.youtube.com/watch?v=1biZfFLPRSY",
+    "m": 10,
+    "why": "Shows why attention loses order and what adding a position vector changes.",
+    "yt": {
+     "id": "1biZfFLPRSY",
+     "ch": "AI Coffee Break with Letitia"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Jay Alammar, The Illustrated Transformer (positional encoding section)",
+    "url": "https://jalammar.github.io/illustrated-transformer/",
+    "m": 5,
+    "why": "The picture of position vectors added to embeddings."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Vaswani et al., Attention Is All You Need, section 3.5",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "m": 4,
+    "why": "The original statement of why position is needed."
+   }
+  ],
+  "figIdea": "Two rows of three token boxes (dog bites man, man bites dog) feeding the same attention box, with the output for 'bites' drawn identical. Then the same picture with p_1, p_2, p_3 added to the embeddings and the two outputs now different."
+ },
+ "w9c:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "CodeEmporium, Positional encoding in transformer neural networks explained",
+    "url": "https://www.youtube.com/watch?v=ZMxVe-HK174",
+    "m": 12,
+    "why": "Walks the sine and cosine formula and the frequency ladder.",
+    "yt": {
+     "id": "ZMxVe-HK174",
+     "ch": "CodeEmporium"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "ExplainingAI, Sinusoidal positional encoding explained",
+    "url": "https://www.youtube.com/watch?v=dWkm4nFikgM",
+    "m": 21,
+    "why": "Slower treatment, including why a shift is linear.",
+    "yt": {
+     "id": "dWkm4nFikgM",
+     "ch": "ExplainingAI"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Kazemnejad, Transformer Architecture: The Positional Encoding",
+    "url": "https://kazemnejad.com/blog/transformer_architecture_positional_encoding/",
+    "m": 10,
+    "why": "The intuition and the relative-position argument in one page."
+   }
+  ],
+  "figIdea": "A grid with positions 0 to 63 on the x-axis and dimension index on the y-axis, coloured by value: left columns flicker fast, right columns drift slowly. Beside it, one (sin, cos) pair as a point on a circle, with a shift of k drawn as a rotation arc of w k."
+ },
+ "w9c:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Efficient NLP, Rotary positional embeddings: combining absolute and relative",
+    "url": "https://www.youtube.com/watch?v=o29P0Kpobz0",
+    "m": 12,
+    "why": "Derives the rotation and the m - n result step by step.",
+    "yt": {
+     "id": "o29P0Kpobz0",
+     "ch": "Efficient NLP"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Jia-Bin Huang, How Rotary Position Embedding supercharges modern LLMs",
+    "url": "https://www.youtube.com/watch?v=SMBkImDWOyQ",
+    "m": 14,
+    "why": "A second angle with pictures of the rotating pairs.",
+    "yt": {
+     "id": "SMBkImDWOyQ",
+     "ch": "Jia-Bin Huang"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "EleutherAI, Rotary Embeddings: A Relative Revolution",
+    "url": "https://blog.eleuther.ai/rotary-embeddings/",
+    "m": 12,
+    "why": "The derivation and an implementation."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Su et al., RoFormer (abstract and section 3)",
+    "url": "https://arxiv.org/abs/2104.09864",
+    "m": 8,
+    "why": "The primary source for the formulation."
+   }
+  ],
+  "figIdea": "A 2D plane with q and k as arrows. Left panel: positions (3, 1), arrows rotated by 3 theta and 1 theta with the gap 2 theta marked. Right panel: positions (8, 6), both arrows turned further, same 2 theta gap, same dot product."
+ },
+ "w10a:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Patrick Loeber, PyTorch Tutorial 06 - Training Pipeline: Model, Loss, and Optimizer",
+    "url": "https://www.youtube.com/watch?v=VVDHU_TWwUg",
+    "m": 15,
+    "why": "whole video; watch for the point where the hand-written update is replaced by torch.optim.SGD and zero_grad, which is the object you are building",
+    "yt": {
+     "id": "VVDHU_TWwUg",
+     "ch": "Patrick Loeber"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.optim",
+    "url": "https://docs.pytorch.org/docs/2.15/optim.html",
+    "m": 10,
+    "why": "How to use an optimizer, and Base class (zero_grad, state_dict, param_groups): the interface your Optimizer is a small copy of"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "TrenTorch, TrenTorch_CLI/data/src/07_optimizers, 07_optimizers.py (TrenTorch module source)",
+    "url": "https://github.com/TrenTorch/TrenTorch/blob/TrenTorch-Dev/TrenTorch_CLI/data/src/07_optimizers/07_optimizers.py",
+    "m": 10,
+    "why": "class Optimizer, _ExtractGradientMixin and class SGD, plus the unit tests under them"
+   }
+  ],
+  "figIdea": "Class diagram: Optimizer (params, zero_grad, step, _extract_gradient) with SGD, Adam, AdamW under it, and an arrow from p.grad through _extract_gradient to the update of p.data."
+ },
+ "w10a:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Eureka Learnings, MOMENTUM OPTIMIZER implementation FROM SCRATCH",
+    "url": "https://www.youtube.com/watch?v=TbdNCBR1Q2g",
+    "m": 7,
+    "why": "whole video, code-level; compare its buffer update line with the module's v <- mu*v + g and check whether it uses the (1 - mu) form (small channel, unreviewed: a second reading of the code, not an authority)",
+    "yt": {
+     "id": "TbdNCBR1Q2g",
+     "ch": "Eureka Learnings"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.optim.SGD",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.SGD.html",
+    "m": 8,
+    "why": "the pseudocode box: weight_decay, momentum, dampening, nesterov, and what b_1 is on the first step; the contract your SGD should match"
+   }
+  ],
+  "figIdea": "Table of two columns across 3 steps for a single parameter: g_t, v_t, p_t, filled in by the exercise, so the buffer is visible as a number rather than an idea."
+ },
+ "w10a:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Deep Learning with Yacine, AdamW Optimizer from Scratch in Python",
+    "url": "https://www.youtube.com/watch?v=PTRk4vNcM-g",
+    "m": 21,
+    "why": "whole video; it writes the moment buffers, bias correction and the decoupled decay line in code, so read it against your own step()",
+    "yt": {
+     "id": "PTRk4vNcM-g",
+     "ch": "Deep Learning with Yacine"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.optim.Adam",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html",
+    "m": 8,
+    "why": "the pseudocode box: compare line by line with your _update_moments and step (note where eps sits, and the amsgrad branch you are not building)"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.optim.AdamW",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html",
+    "m": 6,
+    "why": "the pseudocode box: the decay line sits before the moment updates and is separate from g"
+   }
+  ],
+  "figIdea": "Dataflow for one parameter: g -> (m, v buffers) -> bias correction -> divide -> p, with AdamW's decay drawn as a second arrow straight into p that bypasses m and v."
+ },
+ "w10a:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "PyTorch Foundation, Training with PyTorch",
+    "url": "https://www.youtube.com/watch?v=jF43_wj_DCQ",
+    "m": 15,
+    "why": "whole video: the training loop, loss, optimizer, and the epoch structure",
+    "yt": {
+     "id": "jF43_wj_DCQ",
+     "ch": "PyTorch Foundation"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Andrej Karpathy, Building makemore Part 2: MLP",
+    "url": "https://www.youtube.com/watch?v=TCH_1BHY58I",
+    "m": 76,
+    "why": "whole video is 76 minutes; look for the minibatch training loop, the learning-rate search and the train/dev split, and skip the rest if short on time",
+    "yt": {
+     "id": "TCH_1BHY58I",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Andrej Karpathy, A Recipe for Training Neural Networks",
+    "url": "https://karpathy.github.io/2019/04/25/recipe/",
+    "m": 20,
+    "why": "Set up the end-to-end training/evaluation skeleton, Overfit one batch, verify loss at init"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch tutorials, Learn the Basics, Optimizing Model Parameters",
+    "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+    "m": 10,
+    "why": "Optimization loop, Loss function, Optimizer, and the full implementation"
+   }
+  ],
+  "figIdea": "A loop diagram: data, forward, loss, backward, step with .grad buffers shown filling and being cleared, and the scheduler and clip as two small boxes between backward and step."
+ },
+ "w10a:4": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "PyTorch Foundation, The Fundamentals of Autograd",
+    "url": "https://www.youtube.com/watch?v=M0fX15_-xrY",
+    "m": 15,
+    "why": "whole video; the map from your tape and backward to requires_grad, .grad and the optimizer step",
+    "yt": {
+     "id": "M0fX15_-xrY",
+     "ch": "PyTorch Foundation"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "PyTorch Foundation, Training with PyTorch",
+    "url": "https://www.youtube.com/watch?v=jF43_wj_DCQ",
+    "m": 15,
+    "why": "whole video (reused from the loop subtopic); watch the model, optimizer and loss definitions as the map to torch.nn and torch.optim",
+    "yt": {
+     "id": "jF43_wj_DCQ",
+     "ch": "PyTorch Foundation"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch tutorials, Jeremy Howard, What is torch.nn really?",
+    "url": "https://docs.pytorch.org/tutorials/beginner/nn_tutorial.html",
+    "m": 30,
+    "why": "Start from a plain-NumPy-style network, then replace each hand-written piece with nn.Module, optim, Dataset, DataLoader in turn"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PyTorch docs, torch.optim",
+    "url": "https://docs.pytorch.org/docs/2.15/optim.html",
+    "m": 8,
+    "why": "optimizer.state_dict and param_groups, to compare with your get_state/set_state"
+   }
+  ],
+  "figIdea": "Two columns: TrenTorch names on the left, torch names on the right, with arrows (Tensor.backward to autograd, SGD to torch.optim.SGD, DataLoader to utils.data) and the transpose marked on the Linear arrow."
+ },
+ "w10b:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest with Josh Starmer, Stochastic Gradient Descent, Clearly Explained!!!",
+    "url": "https://www.youtube.com/watch?v=vMh0zPT0tLI",
+    "m": 11,
+    "why": "whole video",
+    "yt": {
+     "id": "vMh0zPT0tLI",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "StatQuest with Josh Starmer, Gradient Descent, Step-by-Step",
+    "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+    "m": 24,
+    "why": "whole video; the step-size = slope x learning rate segment",
+    "yt": {
+     "id": "sDv4f4s2SB8",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 12.4 Stochastic Gradient Descent",
+    "url": "https://d2l.ai/chapter_optimization/sgd.html",
+    "m": 12,
+    "why": "Stochastic Gradient Updates and Dynamic Learning Rate"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "torch.optim.SGD",
+    "url": "https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html",
+    "m": 4,
+    "why": "the algorithm box at the top"
+   }
+  ],
+  "figIdea": "A contour plot with a smooth full-batch path versus a jittery minibatch path reaching the same region."
+ },
+ "w10b:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "StatQuest with Josh Starmer, Gradient Descent, Step-by-Step",
+    "url": "https://www.youtube.com/watch?v=sDv4f4s2SB8",
+    "m": 24,
+    "why": "the parts showing step size changing with the slope and learning rate (reuse of the session's earlier video; start at the learning-rate segment)",
+    "yt": {
+     "id": "sDv4f4s2SB8",
+     "ch": "StatQuest with Josh Starmer"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 12.3 Gradient Descent",
+    "url": "https://d2l.ai/chapter_optimization/gd.html",
+    "m": 12,
+    "why": "Learning Rate, and Multivariate Gradient Descent, then Preconditioning"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Why Momentum Really Works",
+    "url": "https://distill.pub/2017/momentum/",
+    "m": 10,
+    "why": "Gradient Descent and its pathological curvature, and the discussion of the step-size bound"
+   }
+  ],
+  "figIdea": "Three trajectories on an elongated bowl: lr small (slow crawl), lr moderate (zig-zag converging), lr above the cap (spiral outward)."
+ },
+ "w10b:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DeepLearningAI, Gradient Descent With Momentum (C2W2L06)",
+    "url": "https://www.youtube.com/watch?v=k8fTYJPd3_I",
+    "m": 10,
+    "why": "whole video",
+    "yt": {
+     "id": "k8fTYJPd3_I",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "MIT OpenCourseWare, 23. Accelerating Gradient Descent (Use Momentum)",
+    "url": "https://www.youtube.com/watch?v=wrEcHhoJxjM",
+    "m": 50,
+    "why": "the heavy-ball derivation; a full lecture, watch only if you want the rigorous version",
+    "yt": {
+     "id": "wrEcHhoJxjM",
+     "ch": "MIT OpenCourseWare"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Why Momentum Really Works",
+    "url": "https://distill.pub/2017/momentum/",
+    "m": 15,
+    "why": "Momentum and the first sections with the interactive demo"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 12.6 Momentum",
+    "url": "https://d2l.ai/chapter_optimization/momentum.html",
+    "m": 12,
+    "why": "Momentum Method, effective sample weight"
+   }
+  ],
+  "figIdea": "The elongated-bowl contour with plain SGD zig-zagging and the momentum path cutting straight down the valley."
+ },
+ "w10b:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DeepLearningAI, Adam Optimization Algorithm (C2W2L08)",
+    "url": "https://www.youtube.com/watch?v=JXQT_vxqwIs",
+    "m": 8,
+    "why": "whole video",
+    "yt": {
+     "id": "JXQT_vxqwIs",
+     "ch": "DeepLearningAI"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "DeepBean, Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)",
+    "url": "https://www.youtube.com/watch?v=NE88eqLngkg",
+    "m": 16,
+    "why": "whole video; compares the four rules on one slide",
+    "yt": {
+     "id": "NE88eqLngkg",
+     "ch": "DeepBean"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Kingma and Ba, Adam: A Method for Stochastic Optimization",
+    "url": "https://arxiv.org/abs/1412.6980",
+    "m": 10,
+    "why": "Section 2, the algorithm (and 2.1 update rule); skip the convergence proof"
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 12.10 Adam",
+    "url": "https://d2l.ai/chapter_optimization/adam.html",
+    "m": 10,
+    "why": "The Algorithm"
+   }
+  ],
+  "figIdea": "Three bars per step for a parameter: raw gradient, m_hat, and the final step m_hat/sqrt(v_hat) staying about size 1 whatever the gradient size."
+ },
+ "w10c:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Karpathy, makemore part 3: the BatchNorm section",
+    "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc",
+    "m": 23,
+    "why": "Builds the layer, the running statistics and the train-eval switch in code.",
+    "yt": {
+     "id": "P6sfmUTpUmc",
+     "ch": "Andrej Karpathy"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "deeplizard, Batch Normalization explained",
+    "url": "https://www.youtube.com/watch?v=dXB-KQYkzNU",
+    "m": 8,
+    "why": "A short picture of normalise, scale and shift.",
+    "yt": {
+     "id": "dXB-KQYkzNU",
+     "ch": "deeplizard"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 8.5 Batch Normalization",
+    "url": "https://d2l.ai/chapter_convolutional-modern/batch-norm.html",
+    "m": 15,
+    "why": "Read the layer definition, then the prediction-time moving averages."
+   }
+  ],
+  "figIdea": "A histogram of one feature before and after normalisation, with gamma and beta shifting and scaling it again."
+ },
+ "w10c:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Microsoft Research, How does batch normalization help optimization?",
+    "url": "https://www.youtube.com/watch?v=EvAVCxZJN2U",
+    "m": 16,
+    "why": "The authors present the smoothness result and the noise experiment.",
+    "yt": {
+     "id": "EvAVCxZJN2U",
+     "ch": "Microsoft Research"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Santurkar et al., How Does Batch Normalization Help Optimization?",
+    "url": "https://arxiv.org/abs/1805.11604",
+    "m": 10,
+    "why": "Abstract and introduction give the claim against covariate shift."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Ioffe and Szegedy, Batch Normalization",
+    "url": "https://arxiv.org/abs/1502.03167",
+    "m": 10,
+    "why": "The original transform and the explanation the later paper tests."
+   }
+  ],
+  "figIdea": "Two loss-surface sketches along one direction: jagged without batch norm, smooth with it, with a step marked on each."
+ },
+ "w10c:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "DataMListic, Batch Norm vs Layer Norm",
+    "url": "https://www.youtube.com/watch?v=o4chPk_S5C0",
+    "m": 5,
+    "why": "Shows which axis each norm averages over.",
+    "yt": {
+     "id": "o4chPk_S5C0",
+     "ch": "DataMListic"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Dive into Deep Learning, 8.5 Batch Normalization (Discussion and Layer Normalization)",
+    "url": "https://d2l.ai/chapter_convolutional-modern/batch-norm.html",
+    "m": 10,
+    "why": "Regularisation, batch size and where layer norm differs."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Ba, Kiros, Hinton, Layer Normalization",
+    "url": "https://arxiv.org/abs/1607.06450",
+    "m": 5,
+    "why": "Abstract and section 3 define the per-example statistics."
+   }
+  ],
+  "figIdea": "A matrix of batch by features with a box over a column (batch norm) and a box over a row (layer norm)."
+ },
+ "w10d:0": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Spanning Tree, Understanding B-Trees: The Data Structure Behind Modern Databases",
+    "url": "https://www.youtube.com/watch?v=K1a2Bk8NrYQ",
+    "m": 13,
+    "why": "Shows the fan-out and the page-per-level lookup you compute in the exercise.",
+    "yt": {
+     "id": "K1a2Bk8NrYQ",
+     "ch": "Spanning Tree"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Hello Interview, DB Indexing in System Design Interviews (the B-tree part)",
+    "url": "https://www.youtube.com/watch?v=BHCSL_ZifI0",
+    "m": 15,
+    "why": "How to say it in an interview. Skip the geospatial and inverted index parts.",
+    "yt": {
+     "id": "BHCSL_ZifI0",
+     "ch": "Hello Interview"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Use The Index, Luke, Anatomy of an SQL Index (the leaf nodes and the search tree)",
+    "url": "https://use-the-index-luke.com/sql/anatomy",
+    "m": 12,
+    "why": "The linked leaves and the tree, drawn."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Kleppmann, DDIA 2e, ch. 4 Storage and Retrieval, B-Trees",
+    "url": "https://dataintensive.net/",
+    "m": 15,
+    "why": "Why B-trees use pages and how writes update them."
+   }
+  ],
+  "figIdea": "A three-level tree with the root, one internal node and linked leaves, a lookup path and a range walk highlighted."
+ },
+ "w10d:1": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "Hussein Nasser, Postgres Explain Explained",
+    "url": "https://www.youtube.com/watch?v=P7EUFtjeAmI",
+    "m": 11,
+    "why": "Reading a plan so you check the index instead of guessing.",
+    "yt": {
+     "id": "P7EUFtjeAmI",
+     "ch": "Hussein Nasser"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "Tiger Data, A beginners guide to EXPLAIN ANALYZE",
+    "url": "https://www.youtube.com/watch?v=31EmOKBP1PY",
+    "m": 31,
+    "why": "Estimated versus actual rows, step by step.",
+    "yt": {
+     "id": "31EmOKBP1PY",
+     "ch": "Tiger Data (Michael Christofides)"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Use The Index, Luke, The right column order in multi-column indexes",
+    "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+    "m": 6,
+    "why": "The leftmost-prefix rule with a worked example."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLite docs, EXPLAIN QUERY PLAN (sections 1 and 2)",
+    "url": "https://www.sqlite.org/eqp.html",
+    "m": 10,
+    "why": "What SCAN and SEARCH lines mean in the engine you run."
+   }
+  ],
+  "figIdea": "Phone-book analogy: sorted by (surname, first name), with a lookup by first name alone shown as a full read."
+ },
+ "w10d:2": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "ByteByteGo, ACID Properties in Databases With Examples",
+    "url": "https://www.youtube.com/watch?v=GAe5oB742dw",
+    "m": 5,
+    "why": "The four guarantees in five minutes.",
+    "yt": {
+     "id": "GAe5oB742dw",
+     "ch": "ByteByteGo"
+    }
+   },
+   {
+    "kind": "video",
+    "req": false,
+    "label": "mkdev, Transaction Isolation Levels With PostgreSQL as an example",
+    "url": "https://www.youtube.com/watch?v=G8wDjV0N9tk",
+    "m": 9,
+    "why": "Each level run against real anomalies.",
+    "yt": {
+     "id": "G8wDjV0N9tk",
+     "ch": "mkdev"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs, 13.2 Transaction Isolation (Read Committed, Repeatable Read)",
+    "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "m": 12,
+    "why": "The exact behaviour of the two levels you will meet."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "Kleppmann, DDIA 2e, ch. 8 Transactions, Weak Isolation Levels",
+    "url": "https://dataintensive.net/",
+    "m": 20,
+    "why": "Read committed, snapshot isolation and lost updates in one place."
+   }
+  ],
+  "figIdea": "A timeline with two lanes (T1, T2) showing read, read, write, write, and the lost update marked at the end."
+ },
+ "w10d:3": {
+  "res": [
+   {
+    "kind": "video",
+    "req": true,
+    "label": "LearnThatStack, Why Database Transactions Don't Stop Race Conditions",
+    "url": "https://www.youtube.com/watch?v=XNTw13wJoXM",
+    "m": 23,
+    "why": "Why check-then-insert fails inside a transaction and what closes the gap.",
+    "yt": {
+     "id": "XNTw13wJoXM",
+     "ch": "LearnThatStack"
+    }
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "PostgreSQL docs, INSERT (the ON CONFLICT clause)",
+    "url": "https://www.postgresql.org/docs/current/sql-insert.html",
+    "m": 8,
+    "why": "The DO NOTHING and DO UPDATE forms."
+   },
+   {
+    "kind": "read",
+    "req": false,
+    "label": "SQLite docs, UPSERT",
+    "url": "https://www.sqlite.org/lang_upsert.html",
+    "m": 8,
+    "why": "The same clause in the engine you use in the build."
+   }
+  ],
+  "figIdea": "Two lanes doing check and insert in parallel, once without a constraint (two rows) and once with (one row plus an error)."
+ }
+});
+/*M2:END*/
