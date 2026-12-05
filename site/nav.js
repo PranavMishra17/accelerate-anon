@@ -102,6 +102,66 @@
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* Backup: every progress key this origin holds (the tracker, loop answers, coding drafts, stories, Alaap)
+   goes to private/backup/ on the study server a few seconds after it changes (tools/serve.py, /__backup).
+   If this browser holds much less than the last backup (cleared data, a new browser), a bar offers to
+   restore it, and nothing is saved until you choose. */
+(function () {
+  if (window.SITE_PUBLIC || location.protocol === "file:" || !window.fetch || window.__backupOn) { return; }
+  window.__backupOn = true;
+  var paused = true, last = null;
+  function snap() {
+    var o = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o[k] = localStorage.getItem(k); }
+    } catch (e) { console.error("Backup: cannot read storage", e); }
+    return o;
+  }
+  function push(force) {
+    if (paused && !force) { return; }
+    var keys = snap(), s = JSON.stringify(keys);
+    if (s === last || s === "{}") { return; }
+    fetch("/__backup" + (force ? "?force=1" : ""), {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ saved: new Date().toISOString(), page: location.pathname, keys: keys })
+    }).then(function (r) {
+      if (r.ok) { last = s; } else { console.warn("Backup refused:", r.status); }
+    }, function (e) { console.warn("Backup: server not reachable", e); });
+  }
+  function offer(b) {
+    var bar = document.createElement("div");
+    bar.setAttribute("role", "alert");
+    bar.style.cssText = "position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9999;display:flex;flex-wrap:wrap;gap:.6rem;" +
+      "align-items:center;padding:.8rem 1rem;border-radius:8px;background:var(--surface,#fff);color:var(--ink,#1d1b17);" +
+      "border:1px solid var(--line,#e5ddcd);box-shadow:0 4px 18px rgba(0,0,0,.15);font:inherit";
+    var when = b.saved ? new Date(b.saved).toLocaleString() : "an earlier day";
+    var msg = document.createElement("span");
+    msg.style.flex = "1 1 16rem";
+    msg.textContent = "This browser holds much less progress than the backup saved " + when + ".";
+    var yes = document.createElement("button"), no = document.createElement("button");
+    yes.textContent = "Restore the backup";
+    no.textContent = "Keep this browser's";
+    yes.onclick = function () {
+      try {
+        localStorage.clear();
+        Object.keys(b.keys).forEach(function (k) { localStorage.setItem(k, b.keys[k]); });
+        location.reload();
+      } catch (e) { console.error("Restore failed", e); msg.textContent = "Restore failed: the browser refused to save."; }
+    };
+    no.onclick = function () { bar.remove(); paused = false; push(true); };
+    bar.appendChild(msg); bar.appendChild(yes); bar.appendChild(no);
+    document.body.appendChild(bar);
+  }
+  function start() {
+    fetch("/__backup", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+      if (b && b.keys && JSON.stringify(b.keys).length > 2 * JSON.stringify(snap()).length) { offer(b); return; }
+      paused = false; push(false);
+    }, function () { paused = false; });
+    setInterval(function () { push(false); }, 5000);
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", start); } else { start(); }
+})();
 /* end local-only */
 
 /* AI Engineering from Scratch lessons load from raw.githubusercontent.com, which some networks block. When the

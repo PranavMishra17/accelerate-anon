@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="site/res.css?v=a9aa3a2d">
 <link rel="stylesheet" href="site/sheet.css?v=0cf33061">
 <script src="private/site.js"></script>
-<script src="site/nav.js?v=e2a68244" defer></script>
+<script src="site/nav.js?v=c70c1633" defer></script>
 <link rel="stylesheet" href="figures/figures.css?v=c43bcf1c">
 <link rel="stylesheet" href="figures/viewer.css?v=d06369af">
 <link rel="alternate icon" type="image/png" href="brand/accelerate-32.png">
@@ -12364,7 +12364,15 @@
     var ex = el("button", "act", "Export progress");
     ex.addEventListener("click", function () {
       try {
-        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        /* otherStorage: every other key this origin holds (loop answers, coding drafts, stories, Alaap). */
+        var other = {};
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k !== KEY) { other[k] = localStorage.getItem(k); }
+        }
+        var out = JSON.parse(JSON.stringify(state));
+        out.otherStorage = other;
+        var blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url; a.download = "progress.json";
@@ -12387,6 +12395,13 @@
         try {
           var p = JSON.parse(String(reader.result));
           if (!p || typeof p !== "object") { throw new Error("not an object"); }
+          /* A backup from private/backup/ is {saved, keys}; an export is the state plus otherStorage. */
+          var other = p.otherStorage || {};
+          if (p.keys && typeof p.keys === "object" && p.keys[KEY]) { other = p.keys; p = JSON.parse(p.keys[KEY]); }
+          delete p.otherStorage;
+          var putOther = function () {
+            Object.keys(other).forEach(function (k) { if (k !== KEY) { localStorage.setItem(k, other[k]); } });
+          };
           importBox.innerHTML = "";
           importBox.appendChild(el("p", "",
             "Replace wipes everything currently on this device and uses only the file. " +
@@ -12394,11 +12409,11 @@
           var cacts = el("div", "row-act");
           var doReplace = el("button", "sec", "Replace with file");
           doReplace.addEventListener("click", function () {
-            importReplace(p); applyLayout(state.layout); save(); draw();
+            putOther(); importReplace(p); applyLayout(state.layout); save(); draw();
           });
           var doMerge = el("button", "sec", "Merge with file");
           doMerge.addEventListener("click", function () {
-            importMerge(p); applyLayout(state.layout); save(); draw();
+            putOther(); importMerge(p); applyLayout(state.layout); save(); draw();
           });
           var doCancel = el("button", "sec", "Cancel");
           doCancel.addEventListener("click", function () { importBox.innerHTML = ""; });

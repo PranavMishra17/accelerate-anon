@@ -1828,3 +1828,9 @@ Why: he asked for it on every design; the 100x question is the standard closing 
 - What: Round 4 on the Amazon Rounds tab (Thu 12 Nov): an LRU cache worded as profiles and latest logins, solved with a map and a doubly linked list, O(1); a runnable sketch with sentinels and the follow-ups to keep. The loop summary now reads all four rounds done.
 - Why: he asked to log it; every other round was already recorded.
 - Charter: no deviation.
+
+## 5 Dec 2026: progress backed up to disk
+
+- What: every page on the study server saves every progress key (the tracker, loop answers, coding drafts, stories, Alaap) to `private/backup/` a few seconds after a change: `latest.json` and one file a day, 30 kept. A browser that holds much less than the backup (cleared data, another browser) shows a Restore bar and saves nothing until he picks. The server refuses a snapshot under half the size of the last one unless forced. The Data page's Export now carries every key and Import also reads a backup file. Local only: cut from the public build.
+- Why: progress lived only in one browser's storage; clearing site data would have lost milestone 1. Milestone 1 confirmed from his export: every session done except w4c, w5b and w5c, which carry into milestone 2.
+- Charter: no deviation.
